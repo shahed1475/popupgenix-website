@@ -79,7 +79,7 @@ const Hero = () => {
     <section id="home" className="grain relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-12">
       {/* Single restrained background blob */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-primary/10 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[56rem] h-[56rem]" style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.10), transparent)" }} />
       </div>
 
       {/* Full-bleed visual: the 3D robot on capable devices (phones included),

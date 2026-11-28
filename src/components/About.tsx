@@ -63,7 +63,7 @@ const About = () => {
           <m.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
             variants={fadeUp}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.35em] text-muted-foreground mb-6"
@@ -75,7 +75,7 @@ const About = () => {
           <m.h2
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
             variants={fadeUp}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl md:text-6xl font-black tracking-tighter mb-12 text-foreground"
@@ -86,7 +86,7 @@ const About = () => {
           <m.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
             variants={fadeUp}
             transition={{ duration: 0.6, delay: 0.15 }}
             className="rounded-3xl border border-border bg-card p-8 md:p-12 mb-12 text-left space-y-6 dark:border-white/5 dark:bg-white/[0.02]"
@@ -115,7 +115,7 @@ const About = () => {
                   key={stat.label}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true }}
+                  viewport={{ once: true, margin: "0px 0px 15% 0px" }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="text-center rounded-2xl border border-border bg-card p-6 dark:border-white/5 dark:bg-white/[0.02]"
@@ -136,7 +136,7 @@ const About = () => {
           <m.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
             variants={fadeUp}
             transition={{ duration: 0.6 }}
             className="p-8 md:p-10 rounded-3xl border border-border bg-card dark:border-white/5 dark:bg-white/[0.02]"
@@ -153,7 +153,7 @@ const About = () => {
           <m.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
             variants={fadeUp}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="p-8 md:p-10 rounded-3xl border border-border bg-card dark:border-white/5 dark:bg-white/[0.02]"
@@ -190,7 +190,7 @@ const About = () => {
                   key={value.title}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true }}
+                  viewport={{ once: true, margin: "0px 0px 15% 0px" }}
                   variants={fadeUp}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   className={`p-6 rounded-2xl border border-border bg-card text-center dark:border-white/5 dark:bg-white/[0.02] md:col-span-2 ${
@@ -215,12 +215,12 @@ const About = () => {
           <m.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
             variants={fadeUp}
             transition={{ duration: 0.6 }}
             className="relative overflow-hidden text-center bg-foreground text-background p-12 md:p-16 rounded-3xl dark:bg-gradient-to-br dark:from-primary dark:to-[hsl(163_72%_18%)] dark:text-white"
           >
-            <div className="absolute top-0 right-0 w-72 h-72 bg-primary/30 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[28rem] h-[28rem] pointer-events-none" style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.28), transparent)" }} />
             <div className="relative z-10">
               <h3 className="text-3xl md:text-4xl font-black tracking-tighter mb-4">
                 Ready to Work With PopupGenix?

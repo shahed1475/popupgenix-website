@@ -23,7 +23,7 @@ const ContactSection = ({
       <m.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, margin: "0px 0px 15% 0px" }}
         transition={{ duration: 0.6 }}
         className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center"
       >

@@ -68,7 +68,7 @@ const Services = () => {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 15% 0px" }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -96,7 +96,7 @@ const Services = () => {
                 key={service.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "0px 0px 15% 0px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="group relative p-8 rounded-3xl border border-border bg-card transition-colors duration-300 hover:border-primary/30 dark:border-white/5 dark:bg-white/[0.02]"
               >

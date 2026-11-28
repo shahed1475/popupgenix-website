@@ -76,7 +76,7 @@ const Portfolio = () => {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 15% 0px" }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -102,7 +102,7 @@ const Portfolio = () => {
               key={project.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "0px 0px 15% 0px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className={`group relative rounded-3xl border border-border bg-card overflow-hidden dark:border-white/5 dark:bg-white/[0.02] ${
                 index === projects.length - 1 && projects.length % 2 === 1 ? "md:col-span-2 md:w-[calc(50%-0.5rem)] md:justify-self-center" : ""
@@ -119,7 +119,7 @@ const Portfolio = () => {
                   decoding="async"
                 />
                 {project.status && (
-                  <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-background/90 backdrop-blur border border-border px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-foreground">
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-background/95 border border-border px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-foreground">
                     <Lock className="w-3 h-3" aria-hidden="true" />
                     {project.status}
                   </span>
@@ -130,7 +130,7 @@ const Portfolio = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open ${project.title}`}
-                    className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-background/90 backdrop-blur border border-border opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100"
+                    className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-background/95 border border-border opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 focus-visible:opacity-100"
                   >
                     <ExternalLink className="w-4 h-4 text-foreground" />
                   </a>
@@ -187,7 +187,7 @@ const Portfolio = () => {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 15% 0px" }}
           transition={{ duration: 0.6 }}
           className="text-center rounded-3xl border border-border bg-card p-12 md:p-16 max-w-4xl mx-auto dark:border-white/5 dark:bg-white/[0.02]"
         >
