@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrandMark } from "./components/BrandMark";
 import { afterIdle } from "@/lib/capability";
 import { lazyPage } from "@/lib/lazyPage";
@@ -37,6 +37,38 @@ import Header from "./components/Header";
 
 // A short fade-in when you move between pages. Skipped on the very first page
 // (so it never delays the first paint) and for people who prefer less motion.
+// A page file that no longer exists (a new deploy while this tab was open) would
+// otherwise leave a blank screen. Reload once for the fresh version; if that
+// already happened, show a plain message with a button.
+class RouteErrorBoundary extends Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    try {
+      const last = Number(sessionStorage.getItem("pgx-reloaded") || 0);
+      if (Date.now() - last > 60_000) {
+        sessionStorage.setItem("pgx-reloaded", String(Date.now()));
+        window.location.reload();
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="text-lg font-semibold">This page could not load.</p>
+        <button className="rounded-full bg-primary px-6 py-3 text-primary-foreground" onClick={() => window.location.reload()}>
+          Reload
+        </button>
+      </div>
+    );
+  }
+}
+
 const RouteFade = ({ children }: { children: React.ReactNode }) => {
   const { pathname } = useLocation();
   const first = useRef(true);
@@ -142,6 +174,7 @@ const App = () => {
         <ScrollToHash />
         <RouteMeta />
         <SiteHeader />
+        <RouteErrorBoundary>
         <Suspense fallback={<RouteFallback />}>
         <RouteFade>
         <Routes>
@@ -172,6 +205,7 @@ const App = () => {
       </Routes>
         </RouteFade>
         </Suspense>
+        </RouteErrorBoundary>
         <ChatGate />
     </BrowserRouter>
       </LazyMotion>

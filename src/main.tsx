@@ -12,12 +12,15 @@ Promise.race([preloadRoute(window.location.pathname), new Promise((r) => setTime
 
 // After a new deploy, a page that was already open can ask for a file that no
 // longer exists. Reload once to get the fresh version instead of a blank page.
-window.addEventListener("vite:preloadError", () => {
+window.addEventListener("vite:preloadError", (e) => {
+  // One reload per minute at most: enough to pick up the new deploy, never a loop.
   try {
-    if (sessionStorage.getItem("pgx-reloaded")) return;
-    sessionStorage.setItem("pgx-reloaded", "1");
+    const last = Number(sessionStorage.getItem("pgx-reloaded") || 0);
+    if (Date.now() - last < 60_000) return;
+    sessionStorage.setItem("pgx-reloaded", String(Date.now()));
   } catch {
-    /* storage can be blocked; reload anyway once per page load */
+    /* storage can be blocked; reload anyway */
   }
+  e.preventDefault();
   window.location.reload();
 });
