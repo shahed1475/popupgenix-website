@@ -72,14 +72,28 @@
   "title": "Contact PopupGenix | Start Your Project",
   "description": "Talk to PopupGenix about your software, AI, web or mobile project. Call or WhatsApp +880 1838 580258, or email hello@popupgenix.com.",
   "h1": "Let's Build Something Great Together",
-  "intro": "Reach out directly and get a reply within hours, not days.",
+  "intro": "Reach out directly and get a reply within one business day.",
   "points": [
-   "Phone and WhatsApp: +880 1838 580258",
+   "Phone (US): +1 479 689 1012",
+   "Phone and WhatsApp (Bangladesh): +880 1838 580258",
    "Email: hello@popupgenix.com",
    "Addresses: USA, 1209 Mountain Road PL NE, Ste R, Albuquerque, NM 87110. Bangladesh, Rajshahi",
    "Business hours: Monday to Friday, 9:00 AM to 6:00 PM MST. Weekends by appointment."
   ],
   "kind": "contact"
+ },
+ "/pricing": {
+  "title": "Pricing | PopupGenix",
+  "description": "PopupGenix pricing: Starter at $500 per month, project work by custom quote with a written scope, and enterprise plans by discussion.",
+  "h1": "Simple, Honest Pricing",
+  "intro": "Three ways to work with us. Every scope is agreed in writing before work starts, you get weekly updates, and you own the code.",
+  "points": [
+   "Starter: $500 per month, a fixed monthly plan with the scope agreed in writing.",
+   "Project: custom quote with a written scope before work starts.",
+   "Enterprise: custom, shaped with you in writing.",
+   "Every tier: weekly updates, you own the code."
+  ],
+  "kind": "pricing"
  },
  "/blog": {
   "title": "Blog | PopupGenix",

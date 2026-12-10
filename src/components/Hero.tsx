@@ -10,7 +10,7 @@ import { canRunHeavyVisuals } from "@/lib/capability";
 const stats = [
   { number: "50+", label: "Projects Delivered" },
   { number: "25+", label: "Global Clients" },
-  { number: "5+", label: "Years in Business" },
+  { number: "2024", label: "Founded" },
 ];
 
 const Hero = () => {

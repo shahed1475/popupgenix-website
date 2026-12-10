@@ -16,6 +16,7 @@ const navigationBefore = [
   { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
   { name: "Portfolio", href: "/#portfolio" },
+  { name: "Pricing", href: "/pricing" },
 ];
 
 const navigationAfter = [{ name: "Contact", href: "/contact" }];

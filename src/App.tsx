@@ -14,6 +14,7 @@ const Portal = lazyPage(() => import("./pages/Portal"));
 const AdminPanel = lazyPage(() => import("./pages/AdminPanel"));
 
 const Contact = lazyPage(() => import("./pages/Contact"));
+const Pricing = lazyPage(() => import("./pages/Pricing"));
 const BlogPost = lazyPage(() => import("./pages/BlogPost"));
 const WordPressBlog = lazyPage(() => import("./pages/WordPressBlog"));
 const PrivacyPolicy = lazyPage(() => import("./pages/PrivacyPolicy"));
@@ -180,7 +181,7 @@ const App = () => {
         <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/pricing" element={<Navigate to="/" replace />} />
+        <Route path="/pricing" element={<Pricing />} />
          <Route path="/blog" element={<WordPressBlog />} />
          <Route path="/blog/:slug" element={<BlogPost />} />
          <Route path="/blog/admin-login" element={<WordPressBlog adminLogin={true} />} />

@@ -45,8 +45,8 @@ const values = [
 const stats = [
   { number: "50+", label: "Projects Delivered", icon: Target },
   { number: "25+", label: "Global Clients", icon: Globe },
-  { number: "5+", label: "Years Experience", icon: Award },
-  { number: "100%", label: "Client Satisfaction", icon: Users }
+  { number: "2024", label: "Founded", icon: Award },
+  { number: "100%", label: "Code Ownership", icon: Users }
 ];
 
 const fadeUp = {

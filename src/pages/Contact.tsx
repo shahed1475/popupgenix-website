@@ -3,8 +3,10 @@ import Footer from "@/components/Footer";
 
 /* Contact config — single source of truth */
 const CONTACT = {
-  email: "popupitcompany@gmail.com",
-  emailAlt: "hello@popupgenix.com",
+  email: "hello@popupgenix.com",
+  emailAlt: "popupitcompany@gmail.com",
+  phoneUs: "+1 479 689 1012",
+  phoneUsClean: "+14796891012",
   phone: "+880 1838 580258",
   phoneClean: "+8801838580258",
   whatsapp: "+8801838580258",
@@ -21,8 +23,8 @@ const CALL_HREF = `tel:${CONTACT.phoneClean}`;
 
 /* Trust signals */
 const trustPoints = [
-  { icon: Shield, text: "5+ Years in Business" },
-  { icon: Zap, text: "Typical Response Under 2 Hours" },
+  { icon: Shield, text: "Founded 2024, Clients Worldwide" },
+  { icon: Zap, text: "Reply Within One Business Day" },
   { icon: Users, text: "50+ Projects Delivered Worldwide" },
 ];
 
@@ -48,7 +50,7 @@ const Contact = () => {
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto">
-              Skip the forms. Reach out directly and get a reply within hours, not days.
+              Skip the forms. Reach out directly and get a reply within one business day.
             </p>
             <p className="text-sm text-muted-foreground/70 mb-12">
               No sign-ups. No waiting. Just a real conversation about your project.
@@ -59,7 +61,7 @@ const Contact = () => {
               {/* Email */}
               <a
                 href={EMAIL_HREF}
-                aria-label="Email PopupGenix at popupitcompany@gmail.com"
+                aria-label={`Email PopupGenix at ${CONTACT.email}`}
                 className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-semibold text-white transition-all duration-500 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:-translate-y-1 hover:scale-[1.03]"
                 style={{
                   background: "linear-gradient(135deg, #1A7A5E, #146349)",
@@ -135,8 +137,11 @@ const Contact = () => {
                   <Phone className="h-6 w-6 text-primary" aria-hidden="true" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-1">Phone</h3>
-                <a href={`tel:${CONTACT.phoneClean}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block">
-                  {CONTACT.phone}
+                <a href={`tel:${CONTACT.phoneUsClean}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block">
+                  {CONTACT.phoneUs} (US)
+                </a>
+                <a href={`tel:${CONTACT.phoneClean}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block mt-1">
+                  {CONTACT.phone} (Bangladesh, WhatsApp)
                 </a>
                 <a href={WA_CHAT_HREF} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors text-sm block mt-1">
                   Message us on WhatsApp
@@ -156,11 +161,11 @@ const Contact = () => {
                   <Mail className="h-6 w-6 text-accent" aria-hidden="true" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                <a href={`mailto:${CONTACT.emailAlt}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block">
-                  {CONTACT.emailAlt}
-                </a>
-                <a href={`mailto:${CONTACT.email}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block mt-1">
+                <a href={`mailto:${CONTACT.email}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block">
                   {CONTACT.email}
+                </a>
+                <a href={`mailto:${CONTACT.emailAlt}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block mt-1">
+                  {CONTACT.emailAlt}
                 </a>
               </div>
 
@@ -240,9 +245,9 @@ const Contact = () => {
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-left max-w-2xl mx-auto">
                 {[
-                  { color: "bg-primary", text: "Expert team with 5+ years in business" },
+                  { color: "bg-primary", text: "Founder led studio, founded 2024" },
                   { color: "bg-accent", text: "Custom solutions tailored to your needs" },
-                  { color: "bg-primary", text: "24/7 support and maintenance" },
+                  { color: "bg-primary", text: "Weekly updates and you own the code" },
                   { color: "bg-accent", text: "Competitive pricing and fast delivery" },
                 ].map(({ color, text }) => (
                   <li key={text} className="flex items-center text-muted-foreground">

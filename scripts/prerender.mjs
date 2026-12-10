@@ -27,7 +27,7 @@ const ORG = {
   address: { "@type": "PostalAddress", streetAddress: "1209 Mountain Road PL NE, Ste R", addressLocality: "Albuquerque", addressRegion: "NM", postalCode: "87110", addressCountry: "US" },
   areaServed: "Worldwide",
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
-  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+8801838580258", email: "hello@popupgenix.com", availableLanguage: ["English"] }],
+  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+8801838580258", email: "hello@popupgenix.com", availableLanguage: ["English"] }, { "@type": "ContactPoint", contactType: "sales", telephone: "+14796891012", email: "hello@popupgenix.com", availableLanguage: ["English"] }],
   sameAs: ["https://www.linkedin.com/company/popupgenix", "https://x.com/popupgenix7", "https://www.facebook.com/profile.php?id=61577242150254"],
 };
 const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "PopupGenix", publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" };
@@ -36,16 +36,19 @@ function graph(route, p) {
   const g = [];
   if (route === "/") g.push(ORG, WEBSITE);
   else g.push({ "@type": "Organization", "@id": `${SITE}/#organization`, name: "PopupGenix", url: `${SITE}/` });
+  // The live server 308 redirects bare routes to their trailing slash form, so
+  // every public URL we emit must already be the final one.
+  const u = route === "/" ? `${SITE}/` : `${SITE}${route}/`;
   const crumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` }];
-  if (route !== "/") crumbs.push({ "@type": "ListItem", position: 2, name: p.service || p.h1, item: SITE + route });
+  if (route !== "/") crumbs.push({ "@type": "ListItem", position: 2, name: p.service || p.h1, item: u });
   g.push({ "@type": "BreadcrumbList", itemListElement: crumbs });
-  g.push({ "@type": "WebPage", "@id": `${SITE}${route}#webpage`, url: SITE + route, name: p.title, description: p.description, isPartOf: { "@id": `${SITE}/#website` }, inLanguage: "en" });
+  g.push({ "@type": "WebPage", "@id": `${SITE}${route}#webpage`, url: u, name: p.title, description: p.description, isPartOf: { "@id": `${SITE}/#website` }, inLanguage: "en" });
   if (p.kind === "service") g.push({ "@type": "Service", name: p.service, description: p.intro, serviceType: p.service, provider: { "@id": `${SITE}/#organization` }, areaServed: "Worldwide", url: SITE + route });
   if (p.faq) g.push({ "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   return { "@context": "https://schema.org", "@graph": g };
 }
 
-const NAV = [["/", "Home"], ["/services/ai-machine-learning", "AI & Machine Learning"], ["/services/custom-software", "Custom Software"], ["/services/web-development", "Web Development"], ["/services/mobile-apps", "Mobile Apps"], ["/services/crm-saas", "CRM & SaaS"], ["/services/cloud-devops", "Cloud & DevOps"], ["/blog", "Blog"], ["/contact", "Contact"]];
+const NAV = [["/", "Home"], ["/services/ai-machine-learning", "AI & Machine Learning"], ["/services/custom-software", "Custom Software"], ["/services/web-development", "Web Development"], ["/services/mobile-apps", "Mobile Apps"], ["/services/crm-saas", "CRM & SaaS"], ["/services/cloud-devops", "Cloud & DevOps"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/contact", "Contact"]];
 
 function body(route, p) {
   const pts = (p.points || []).map((x) => `<li>${esc(x)}</li>`).join("");
@@ -55,7 +58,7 @@ function body(route, p) {
 }
 
 function render(route, p, extra = {}) {
-  const url = SITE + (route === "/" ? "/" : route);
+  const url = SITE + (route === "/" ? "/" : route + "/");
   let h = base;
   const rep = (re, to) => { h = h.replace(re, () => to); };
   rep(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)}</title>`);
@@ -75,7 +78,7 @@ function render(route, p, extra = {}) {
 const urls = [];
 for (const [route, p] of Object.entries(pages)) {
   render(route, p);
-  if (p.kind !== "legal" || true) urls.push({ loc: SITE + (route === "/" ? "/" : route), pri: route === "/" ? "1.0" : p.kind === "service" || route === "/contact" ? "0.8" : "0.5" });
+  if (p.kind !== "legal" || true) urls.push({ loc: SITE + (route === "/" ? "/" : route + "/"), pri: route === "/" ? "1.0" : p.kind === "service" || route === "/contact" ? "0.8" : "0.5" });
 }
 
 // Blog posts from WordPress (optional: skipped if the site cannot be reached).
@@ -91,9 +94,9 @@ try {
       const route = `/blog/${post.slug}`;
       const p = { title: `${title} | PopupGenix`, description: desc, h1: title, intro: desc, points: [], kind: "blog" };
       const g = graph(route, p);
-      g["@graph"].push({ "@type": "BlogPosting", headline: title, description: desc, datePublished: post.date, dateModified: post.modified, author: { "@id": `${SITE}/#organization` }, publisher: { "@id": `${SITE}/#organization` }, mainEntityOfPage: SITE + route });
+      g["@graph"].push({ "@type": "BlogPosting", headline: title, description: desc, datePublished: post.date, dateModified: post.modified, author: { "@id": `${SITE}/#organization` }, publisher: { "@id": `${SITE}/#organization` }, mainEntityOfPage: SITE + route + "/" });
       render(route, p, { graph: g });
-      urls.push({ loc: SITE + route, pri: "0.6", mod: String(post.modified).slice(0, 10) });
+      urls.push({ loc: SITE + route + "/", pri: "0.6", mod: String(post.modified).slice(0, 10) });
     }
     console.log(`prerender: ${posts.length} blog posts`);
   }
