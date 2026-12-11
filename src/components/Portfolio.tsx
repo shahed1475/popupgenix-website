@@ -5,9 +5,6 @@ import { useEffect } from "react";
 import { afterIdle } from "@/lib/capability";
 import { ExternalLink, ArrowRight, Lock, Github } from "lucide-react";
 
-/* Short link that matches the product name. */
-const HOM_URL = "https://hom.popupgenix.com";
-
 type Project = {
   title: string;
   category: string;
@@ -29,6 +26,7 @@ const projects: Project[] = [
     category: "Point of Sale",
     description: "A point of sale web app for managing sales, products and checkout. The source code is public and a live demo is coming.",
     tags: ["POS", "TypeScript", "Web App"],
+    link: "/products/fluxpos",
     repo: "https://github.com/shahed1475/Pos-software",
     status: "Demo coming",
   },
@@ -38,7 +36,7 @@ const projects: Project[] = [
     description: "Checks food ingredients against EU and US additive rules and suggests safer swaps. Live now.",
     image: "/portfolio/inno.webp",
     tags: ["TypeScript", "Cloudflare Workers", "D1", "SQLite"],
-    link: "https://inno-ai.abdullah-al-fahad.workers.dev",
+    link: "/products/inno-ai",
     repo: "https://github.com/shahed1475/Inno-AI",
   },
   {
@@ -47,7 +45,7 @@ const projects: Project[] = [
     description: "Finds the right businesses, researches who makes the decisions, and writes personal emails for you to approve. Also known as HOM.",
     image: "/portfolio/hom.webp",
     tags: ["AI", "Lead Gen", "Outreach", "React"],
-    link: HOM_URL,
+    link: "/products/autolead-manager",
   },
 ];
 

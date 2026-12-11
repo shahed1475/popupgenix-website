@@ -15,6 +15,8 @@ const AdminPanel = lazyPage(() => import("./pages/AdminPanel"));
 
 const Contact = lazyPage(() => import("./pages/Contact"));
 const Pricing = lazyPage(() => import("./pages/Pricing"));
+const OpenSource = lazyPage(() => import("./pages/OpenSource"));
+const ProductPage = lazyPage(() => import("./pages/Product"));
 const BlogPost = lazyPage(() => import("./pages/BlogPost"));
 const WordPressBlog = lazyPage(() => import("./pages/WordPressBlog"));
 const PrivacyPolicy = lazyPage(() => import("./pages/PrivacyPolicy"));
@@ -182,6 +184,10 @@ const App = () => {
         <Route path="/" element={<Index />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/pricing" element={<Pricing />} />
+        <Route path="/open-source" element={<OpenSource />} />
+        <Route path="/products/fluxpos" element={<ProductPage slug="fluxpos" />} />
+        <Route path="/products/inno-ai" element={<ProductPage slug="inno-ai" />} />
+        <Route path="/products/autolead-manager" element={<ProductPage slug="autolead-manager" />} />
          <Route path="/blog" element={<WordPressBlog />} />
          <Route path="/blog/:slug" element={<BlogPost />} />
          <Route path="/blog/admin-login" element={<WordPressBlog adminLogin={true} />} />

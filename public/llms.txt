@@ -20,6 +20,10 @@ Business hours: Monday to Friday, 9:00 AM to 6:00 PM MST. Weekends by appointmen
 ## More
 - [Contact](https://popupgenix.com/contact)
 - [Pricing](https://popupgenix.com/pricing): Starter at $500 per month, project and enterprise by custom quote.
+- [Open Source](https://popupgenix.com/open-source): our product work, public on GitHub, with live demos.
+- [FluxPOS](https://popupgenix.com/products/fluxpos): multi-tenant point of sale for food businesses.
+- [Inno AI](https://popupgenix.com/products/inno-ai): EU and US ingredient compliance checks, live now.
+- [AutoLead Manager](https://popupgenix.com/products/autolead-manager): lead research and outreach, live now.
 - [Blog](https://popupgenix.com/blog)
 - [Refund Policy](https://popupgenix.com/refund-policy): refunds within 30 days of purchase.
 - [Privacy Policy](https://popupgenix.com/privacy)

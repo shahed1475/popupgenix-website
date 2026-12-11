@@ -48,7 +48,7 @@ function graph(route, p) {
   return { "@context": "https://schema.org", "@graph": g };
 }
 
-const NAV = [["/", "Home"], ["/services/ai-machine-learning", "AI & Machine Learning"], ["/services/custom-software", "Custom Software"], ["/services/web-development", "Web Development"], ["/services/mobile-apps", "Mobile Apps"], ["/services/crm-saas", "CRM & SaaS"], ["/services/cloud-devops", "Cloud & DevOps"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/contact", "Contact"]];
+const NAV = [["/", "Home"], ["/services/ai-machine-learning", "AI & Machine Learning"], ["/services/custom-software", "Custom Software"], ["/services/web-development", "Web Development"], ["/services/mobile-apps", "Mobile Apps"], ["/services/crm-saas", "CRM & SaaS"], ["/services/cloud-devops", "Cloud & DevOps"], ["/pricing", "Pricing"], ["/open-source", "Open Source"], ["/blog", "Blog"], ["/contact", "Contact"]];
 
 function body(route, p) {
   const pts = (p.points || []).map((x) => `<li>${esc(x)}</li>`).join("");

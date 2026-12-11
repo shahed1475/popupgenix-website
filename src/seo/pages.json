@@ -94,6 +94,58 @@
   ],
   "kind": "pricing"
  },
+ "/open-source": {
+  "title": "Open Source | PopupGenix",
+  "description": "PopupGenix builds in public. Read the source code behind our AI tools, business software and sites before you ever talk to us.",
+  "h1": "Our Work Is Public",
+  "intro": "The code behind our products is on GitHub. Read it, run it, and judge our work before you ever talk to us.",
+  "points": [
+   "AI tools: Inno AI and the AI Bot Visit Tracker are live now, with public source code.",
+   "Business software: FluxPOS, ContentOps AI and the Agency Portal, source public.",
+   "Client work stays in the clients' private repositories, and unfinished experiments are not listed."
+  ],
+  "kind": "opensource"
+ },
+ "/products/fluxpos": {
+  "title": "FluxPOS: Point of Sale for Food Businesses | PopupGenix",
+  "description": "FluxPOS is a multi-tenant point-of-sale and operations platform for restaurants and multi-vendor food markets, built by PopupGenix. Source code public.",
+  "h1": "FluxPOS",
+  "intro": "Point of sale for restaurants and multi-vendor food markets. The source code is public and a live demo is coming.",
+  "points": [
+   "Orders, carts, tables and open tabs with real-time updates.",
+   "Menu management linked to ingredients, and inventory with waste tracking.",
+   "Multi-vendor settlement: commission rules, rent agreements, ledger entries and payouts.",
+   "A guest ordering flow with a public menu and order endpoints."
+  ],
+  "kind": "product"
+ },
+ "/products/inno-ai": {
+  "title": "Inno AI: EU and US Ingredient Compliance | PopupGenix",
+  "description": "Inno AI checks food ingredients against EU and US additive rules, reads labels from photos, and suggests safer swaps. Live now, source public.",
+  "h1": "Inno AI",
+  "intro": "Checks food ingredients against EU and US additive rules and suggests safer swaps. Live now.",
+  "points": [
+   "Checks free-text ingredient lists against EU and US rules, side by side.",
+   "Reads labels from a photo in your browser; the image never leaves your device.",
+   "Suggests vetted substitutions for restricted or banned additives.",
+   "Runs entirely on Cloudflare's free tier: one Worker, D1 and Workers AI.",
+   "The bundled dataset is a demonstration set of 65 additives, not legal or regulatory advice."
+  ],
+  "kind": "product"
+ },
+ "/products/autolead-manager": {
+  "title": "AutoLead Manager: Lead Research and Outreach | PopupGenix",
+  "description": "AutoLead Manager, also known as HOM, finds the right businesses, researches who makes the decisions, and writes personal emails for you to approve.",
+  "h1": "AutoLead Manager",
+  "intro": "Finds the right businesses, researches who makes the decisions, and writes personal emails for you to approve. Live now.",
+  "points": [
+   "Finds the right businesses for your offer.",
+   "Researches who makes the decisions at each one.",
+   "Writes personal first emails for you to approve before anything sends.",
+   "Live now. The source is private."
+  ],
+  "kind": "product"
+ },
  "/blog": {
   "title": "Blog | PopupGenix",
   "description": "Read articles from PopupGenix on AI, software development and using technology to grow your business, written in plain English.",
