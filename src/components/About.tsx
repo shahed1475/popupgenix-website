@@ -101,6 +101,18 @@ const About = () => {
               We also make <span className="text-foreground font-semibold">SaaS products</span>, web apps, and <span className="text-foreground font-semibold">AI tools</span> for predictions, automation and image recognition.
               Our goal is simple: help you move faster, spend less, and serve your customers better.
             </p>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+              Everything we build for our own products is public on{" "}
+              <a
+                href="https://github.com/shahed1475?utm_source=popupgenix&utm_medium=about"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground font-semibold underline decoration-primary/40 hover:decoration-primary"
+              >
+                GitHub
+              </a>
+              . You can read our code before you ever talk to us.
+            </p>
           </m.div>
 
           {/* Stats Grid */}

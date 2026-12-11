@@ -6,7 +6,8 @@ import {
   MapPin,
   Facebook,
   Twitter,
-  Linkedin
+  Linkedin,
+  Github
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PaymentLogos from "@/components/PaymentLogos";
@@ -32,7 +33,8 @@ const Footer = () => {
   const socialLinks = [
     { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61577242150254", label: "Facebook" },
     { icon: Twitter, href: "https://x.com/popupgenix7", label: "Twitter" },
-    { icon: Linkedin, href: "https://www.linkedin.com/company/popupgenix", label: "LinkedIn" }
+    { icon: Linkedin, href: "https://www.linkedin.com/company/popupgenix", label: "LinkedIn" },
+    { icon: Github, href: "https://github.com/shahed1475?utm_source=popupgenix&utm_medium=footer", label: "GitHub" }
   ];
 
   return (

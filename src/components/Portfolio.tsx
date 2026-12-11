@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { m } from "framer-motion";
 import { useEffect } from "react";
 import { afterIdle } from "@/lib/capability";
-import { ExternalLink, ArrowRight, Lock } from "lucide-react";
+import { ExternalLink, ArrowRight, Lock, Github } from "lucide-react";
 
 /* Short link that matches the product name. */
 const HOM_URL = "https://hom.popupgenix.com";
@@ -12,49 +12,39 @@ type Project = {
   title: string;
   category: string;
   description: string;
-  image: string;
+  image?: string; // when missing, a branded block renders in place of a picture
   tags: string[];
   link?: string;
+  repo?: string; // public source code, shown as a second action
   status?: string; // when set, the project is locked (no link)
 };
 
+const GITHUB_URL = "https://github.com/shahed1475?utm_source=popupgenix&utm_medium=portfolio";
+
+// Only work we can prove: live URLs checked 11 December 2026, source repos
+// where they exist. Products without public proof stay off this list.
 const projects: Project[] = [
   {
-    title: "Clarify AI",
-    category: "AI Platform",
-    description: "Turns messy data into clear answers, so your team can see what is happening and what to do next.",
-    image: "/portfolio/clarify.webp",
-    tags: ["AI/ML", "Data Analytics", "Python", "React"],
-    link: "https://www.clarify.ai/",
-  },
-  {
-    title: "Klevere AI",
-    category: "SaaS Platform",
-    description: "A smart reporting tool for business teams. It spots trends, predicts what may happen, and builds reports for you.",
-    image: "/portfolio/klevere.webp",
-    tags: ["AI", "Business Intelligence", "SaaS", "Analytics"],
-    link: "https://www.klevere.ai/",
-  },
-  {
-    title: "BlackGPT",
-    category: "AI Chatbot",
-    description: "An AI chat assistant that answers questions from your own knowledge base, in simple and clear language.",
-    image: "/portfolio/blackgpt.webp",
-    tags: ["AI", "NLP", "Chatbot", "Machine Learning"],
-    link: "https://blackgpt.us/",
+    title: "FluxPOS",
+    category: "Point of Sale",
+    description: "A point of sale web app for managing sales, products and checkout. The source code is public and a live demo is coming.",
+    tags: ["POS", "TypeScript", "Web App"],
+    repo: "https://github.com/shahed1475/Pos-software",
+    status: "Demo coming",
   },
   {
     title: "Inno AI",
     category: "Compliance Platform",
-    description: "Checks food ingredients against EU and US additive rules and suggests safer swaps. We are still building it.",
+    description: "Checks food ingredients against EU and US additive rules and suggests safer swaps. Live now.",
     image: "/portfolio/inno.webp",
     tags: ["TypeScript", "Cloudflare Workers", "D1", "SQLite"],
-    status: "In development",
+    link: "https://inno-ai.abdullah-al-fahad.workers.dev",
+    repo: "https://github.com/shahed1475/Inno-AI",
   },
   {
-    title: "HOM",
+    title: "AutoLead Manager",
     category: "Lead Generation",
-    description: "Finds the right businesses, researches who makes the decisions, and writes personal emails for you to approve.",
+    description: "Finds the right businesses, researches who makes the decisions, and writes personal emails for you to approve. Also known as HOM.",
     image: "/portfolio/hom.webp",
     tags: ["AI", "Lead Gen", "Outreach", "React"],
     link: HOM_URL,
@@ -67,7 +57,7 @@ const Portfolio = () => {
   useEffect(() => {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
-    return afterIdle(() => projects.forEach((p) => { new Image().src = p.image; }));
+    return afterIdle(() => projects.forEach((p) => { if (p.image) new Image().src = p.image; }));
   }, []);
   return (
     <section id="portfolio" className="py-24 md:py-32">
@@ -109,6 +99,7 @@ const Portfolio = () => {
               }`}
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
+                {project.image ? (
                 <img
                   src={project.image}
                   alt={`${project.title} product screenshot`}
@@ -118,6 +109,11 @@ const Portfolio = () => {
                   loading="lazy"
                   decoding="async"
                 />
+                ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/30 via-secondary to-accent/20">
+                  <span className="text-3xl font-black tracking-tighter text-foreground/70">{project.title}</span>
+                </div>
+                )}
                 {project.status && (
                   <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-background/95 border border-border px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-foreground">
                     <Lock className="w-3 h-3" aria-hidden="true" />
@@ -159,6 +155,7 @@ const Portfolio = () => {
                   ))}
                 </div>
 
+                <div className="flex flex-wrap items-center gap-4">
                 {project.link ? (
                   <a
                     href={project.link}
@@ -178,10 +175,31 @@ const Portfolio = () => {
                     Coming soon
                   </span>
                 )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <Github className="w-4 h-4" aria-hidden="true" />
+                    View source
+                  </a>
+                )}
+                </div>
               </div>
             </m.div>
           ))}
         </div>
+
+        {/* Route buyers to the public code */}
+        <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-16">
+          Our product work is public. Read the code and judge for yourself on{" "}
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-foreground hover:text-primary transition-colors">
+            GitHub
+          </a>
+          .
+        </p>
 
         {/* CTA */}
         <m.div

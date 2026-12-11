@@ -81,6 +81,16 @@ const Pricing = () => {
             </div>
 
             <div className="max-w-4xl mx-auto rounded-3xl border border-border bg-card p-8 md:p-10 mb-16 dark:border-white/5 dark:bg-white/[0.02]">
+              <h2 className="text-2xl font-bold mb-6 text-center text-foreground">Why the Starter Price Is Low</h2>
+              <p className="text-muted-foreground leading-relaxed text-center max-w-2xl mx-auto">
+                $500 per month is a deliberate model, not a discount. You work directly with the founder
+                and a small team across our US and Bangladesh offices, on a fixed, written scope each month.
+                What is included is agreed in writing before the month starts. When you outgrow the plan,
+                the next step is a project with a written scope or an enterprise plan.
+              </p>
+            </div>
+
+            <div className="max-w-4xl mx-auto rounded-3xl border border-border bg-card p-8 md:p-10 mb-16 dark:border-white/5 dark:bg-white/[0.02]">
               <h2 className="text-2xl font-bold mb-6 text-center text-foreground">Every Plan Includes</h2>
               <ul className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-left max-w-3xl mx-auto">
                 {included.map((item) => (
