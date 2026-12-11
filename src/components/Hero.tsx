@@ -8,8 +8,6 @@ import { scrollToSection } from "@/components/ScrollToHash";
 import { canRunHeavyVisuals } from "@/lib/capability";
 
 const stats = [
-  { number: "50+", label: "Projects Delivered" },
-  { number: "25+", label: "Global Clients" },
   { number: "2024", label: "Founded" },
 ];
 

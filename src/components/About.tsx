@@ -10,7 +10,6 @@ import {
   Sparkles,
   Users,
   Award,
-  Globe,
   ArrowRight
 } from "lucide-react";
 
@@ -43,8 +42,6 @@ const values = [
 ];
 
 const stats = [
-  { number: "50+", label: "Projects Delivered", icon: Target },
-  { number: "25+", label: "Global Clients", icon: Globe },
   { number: "2024", label: "Founded", icon: Award },
   { number: "100%", label: "Code Ownership", icon: Users }
 ];

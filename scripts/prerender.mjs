@@ -27,7 +27,7 @@ const ORG = {
   address: { "@type": "PostalAddress", streetAddress: "1209 Mountain Road PL NE, Ste R", addressLocality: "Albuquerque", addressRegion: "NM", postalCode: "87110", addressCountry: "US" },
   areaServed: "Worldwide",
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
-  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+8801838580258", email: "hello@popupgenix.com", availableLanguage: ["English"] }, { "@type": "ContactPoint", contactType: "sales", telephone: "+14796891012", email: "hello@popupgenix.com", availableLanguage: ["English"] }],
+  contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+8801838580258", email: "hello@popupgenix.com", availableLanguage: ["English"] }],
   sameAs: ["https://www.linkedin.com/company/popupgenix", "https://x.com/popupgenix7", "https://www.facebook.com/profile.php?id=61577242150254"],
 };
 const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "PopupGenix", publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" };

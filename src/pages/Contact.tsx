@@ -1,12 +1,10 @@
-import { Mail, Phone, MapPin, Clock, MessageCircle, PhoneCall, ArrowRight, Shield, Zap, Users } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageCircle, PhoneCall, ArrowRight, Shield, Zap } from "lucide-react";
 import Footer from "@/components/Footer";
 
 /* Contact config — single source of truth */
 const CONTACT = {
   email: "hello@popupgenix.com",
   emailAlt: "popupitcompany@gmail.com",
-  phoneUs: "+1 479 689 1012",
-  phoneUsClean: "+14796891012",
   phone: "+880 1838 580258",
   phoneClean: "+8801838580258",
   whatsapp: "+8801838580258",
@@ -25,7 +23,6 @@ const CALL_HREF = `tel:${CONTACT.phoneClean}`;
 const trustPoints = [
   { icon: Shield, text: "Founded 2024, Clients Worldwide" },
   { icon: Zap, text: "Reply Within One Business Day" },
-  { icon: Users, text: "50+ Projects Delivered Worldwide" },
 ];
 
 const Contact = () => {
@@ -137,10 +134,7 @@ const Contact = () => {
                   <Phone className="h-6 w-6 text-primary" aria-hidden="true" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-1">Phone</h3>
-                <a href={`tel:${CONTACT.phoneUsClean}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block">
-                  {CONTACT.phoneUs} (US)
-                </a>
-                <a href={`tel:${CONTACT.phoneClean}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block mt-1">
+                <a href={`tel:${CONTACT.phoneClean}`} className="text-muted-foreground hover:text-accent transition-colors text-sm block">
                   {CONTACT.phone} (Bangladesh, WhatsApp)
                 </a>
                 <a href={WA_CHAT_HREF} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors text-sm block mt-1">
