@@ -138,23 +138,23 @@ const Hero = () => {
               className="eyebrow inline-flex items-center gap-2 mb-8"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              AI &amp; Software Solutions
+              AI Lead Assistants for Small Businesses
             </div>
 
             {/* Main Heading */}
             <h1
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter mb-6 leading-[1.05]"
             >
-              <span className="text-foreground">Building Future-Ready</span>
+              <span className="text-foreground">Never miss a</span>
               <br />
-              <span className="text-muted-foreground">AI &amp; Software Solutions.</span>
+              <span className="text-muted-foreground">customer message again.</span>
             </h1>
 
             {/* Description */}
             <p
               className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed"
             >
-              PopupGenix builds custom software and AI tools that help your business grow. We make websites, mobile apps, CRM and ERP systems, and smart automation that saves you time.
+              PopupGenix builds AI assistants that answer your customers on your website, Facebook and WhatsApp, collect their details and send every lead straight to you. Live in 5 days.
             </p>
 
             {/* CTA Buttons */}
@@ -163,14 +163,14 @@ const Hero = () => {
             >
               <Link to="/contact" className="w-full sm:w-auto">
                 <Button variant="hero" size="xl" className="group w-full sm:w-auto">
-                  Start Your Project
+                  Book a Free 15-Minute Call
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <a href="#portfolio" onClick={(e) => { e.preventDefault(); history.replaceState(null, "", "#portfolio"); scrollToSection("portfolio"); }} className="w-full sm:w-auto">
+              <a href="#lead-assistant" onClick={(e) => { e.preventDefault(); history.replaceState(null, "", "#lead-assistant"); scrollToSection("lead-assistant"); }} className="w-full sm:w-auto">
                 <Button variant="outline" size="xl" className="group w-full sm:w-auto">
                   <Zap className="w-5 h-5" />
-                  View Portfolio
+                  See How It Works
                 </Button>
               </a>
             </div>
