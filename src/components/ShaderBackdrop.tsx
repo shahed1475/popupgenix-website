@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { afterIdle, canRunHeavyVisuals } from '@/lib/capability'
 
-// A slow, soft emerald "aurora" rendered in a tiny WebGL fragment shader, no
+// A slow, soft cobalt "aurora" rendered in a tiny WebGL fragment shader, no
 // libraries. It only starts on capable devices after idle, pauses when scrolled
 // out of view, caps resolution for battery, and falls back to a CSS gradient.
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`
@@ -18,9 +18,9 @@ void main(){
   float a=fbm(p*1.6+vec2(k,-k*.7));
   float b=fbm(p*2.4+a*1.7+vec2(-k*.8,k));
   float ridge=smoothstep(.35,.85,b)*(1.-smoothstep(.0,1.,length(p*vec2(.8,1.1))));
-  vec3 base=vec3(.050,.059,.055);
-  vec3 em=vec3(.102,.478,.369);
-  vec3 jade=vec3(.373,.722,.604);
+  vec3 base=vec3(.055,.051,.078);
+  vec3 em=vec3(.169,.306,1.);
+  vec3 jade=vec3(.482,.576,1.);
   vec3 col=base+em*ridge*.55+jade*pow(ridge,3.)*.35;
   col*=.55+.45*smoothstep(1.,.0,uv.y);
   gl_FragColor=vec4(col,1.);

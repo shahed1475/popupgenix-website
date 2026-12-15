@@ -47,7 +47,7 @@ const Footer = () => {
             <div className="lg:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
                 <BrandMark className="h-9 w-9 text-primary" title="PopupGenix logo" />
-                <BrandWordmark className="text-lg font-black tracking-tight" />
+                <BrandWordmark className="text-lg font-bold" />
               </div>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 PopupGenix creates cutting-edge AI and software solutions that drive business growth
