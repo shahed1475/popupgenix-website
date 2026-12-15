@@ -8,7 +8,7 @@ const API_URL: string =
   import.meta.env.VITE_CHAT_API_URL || "https://popupgenix-chat.abdullah-al-fahad.workers.dev";
 
 const OPENER =
-  "Hi, I'm Genix. Ask me anything about what PopupGenix builds, or tell me what you have in mind and I'll pass it to the team.";
+  "Hi, I'm Genix, PopupGenix's AI assistant. Ask me anything about what PopupGenix builds, or tell me what you have in mind and I'll pass it to the team.";
 
 const FALLBACK_CONTACT =
   "I couldn't reach the team's server. Email hello@popupgenix.com or WhatsApp +8801838580258 and someone will pick it up.";
@@ -258,7 +258,7 @@ export default function ChatWidget() {
             <div className="flex flex-col">
               <span className="text-sm font-bold text-primary-foreground">Genix</span>
               <span className="text-[11px] text-primary-foreground/90">
-                PopupGenix assistant
+                PopupGenix AI assistant
               </span>
             </div>
           </div>
