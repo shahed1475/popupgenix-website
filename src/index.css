@@ -1,3 +1,12 @@
+/* Sora for headlines (brand kit). Self-hosted latin subset, SIL Open Font License. */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/sora-latin-wght.woff2") format("woff2");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,45 +18,49 @@ All colors MUST be HSL.
 @layer base {
   /* ── Light Theme ── */
   :root {
-    --background: 144 16% 97%;
-    --foreground: 150 7% 5%;
+    --background: 0 0% 100%;
+    --foreground: 252 22% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card-foreground: 252 22% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 7%;
+    --popover-foreground: 252 22% 9%;
 
-    /* Apple-blue accent — the only saturated color in the palette */
-    --primary: 163 65% 29%;
+    /* Cobalt: the assistant's colour (chat bubbles, links, primary buttons) */
+    --primary: 230 100% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 163 62% 23%;
+    --primary-glow: 231 76% 50%;
 
-    --secondary: 150 12% 94%;
-    --secondary-foreground: 0 0% 7%;
+    --secondary: 227 47% 96%;
+    --secondary-foreground: 252 22% 9%;
 
-    --muted: 150 12% 94%;
-    --muted-foreground: 152 6% 38%;
+    --muted: 227 47% 96%;
+    --muted-foreground: 248 12% 39%;
 
-    /* Accent mirrors primary — monochrome palette, single accent hue */
-    --accent: 163 65% 29%;
+    /* Accent mirrors primary; coral lives in --pop below */
+    --accent: 230 100% 58%;
     --accent-foreground: 0 0% 100%;
-    --accent-glow: 163 62% 23%;
+    --accent-glow: 231 76% 50%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 150 10% 88%;
-    --input: 150 10% 88%;
-    --ring: 163 65% 29%;
+    --border: 230 26% 91%;
+    --input: 230 26% 91%;
+    --ring: 230 100% 58%;
 
     --radius: 0.75rem;
+    /* Coral "pop": the one call to action per screen and the logo's dot. Ink text on it. */
+    --pop: 9 100% 62%;
+    --pop-foreground: 252 22% 9%;
+
 
     /* Gradients (kept subtle/monochrome for legacy usages) */
-    --gradient-primary: linear-gradient(135deg, hsl(163 65% 29%) 0%, hsl(163 60% 35%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(144 16% 97%) 0%, hsl(150 12% 94%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(230 100% 58%) 0%, hsl(231 76% 50%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(227 47% 96%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(240 9% 98%) 100%);
-    --gradient-futuristic: linear-gradient(180deg, hsl(144 16% 97%) 0%, hsl(150 12% 94%) 100%);
+    --gradient-futuristic: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(227 47% 96%) 100%);
     --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4));
 
     /* Glassmorphism — restrained, used only for nav blur */
@@ -70,40 +83,40 @@ All colors MUST be HSL.
 
   /* ── Dark Theme (default) — near-black, not pure black ── */
   .dark {
-    --background: 150 7% 5%;
-    --foreground: 144 16% 94%;
+    --background: 249 21% 6%;
+    --foreground: 250 30% 96%;
 
-    --card: 156 7% 9%;
-    --card-foreground: 144 16% 94%;
+    --card: 246 20% 10%;
+    --card-foreground: 250 30% 96%;
 
-    --popover: 156 7% 9%;
-    --popover-foreground: 144 16% 94%;
+    --popover: 246 20% 10%;
+    --popover-foreground: 250 30% 96%;
 
-    --primary: 163 65% 29%;
+    --primary: 230 100% 58%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 160 39% 55%;
+    --primary-glow: 229 100% 74%;
 
-    --secondary: 156 7% 13%;
-    --secondary-foreground: 144 16% 94%;
+    --secondary: 245 19% 13%;
+    --secondary-foreground: 250 30% 96%;
 
-    --muted: 156 7% 13%;
-    --muted-foreground: 150 8% 66%;
+    --muted: 245 19% 13%;
+    --muted-foreground: 248 15% 70%;
 
-    --accent: 160 39% 55%;
-    --accent-foreground: 150 7% 5%;
-    --accent-glow: 160 45% 66%;
+    --accent: 229 100% 74%;
+    --accent-foreground: 249 21% 6%;
+    --accent-glow: 229 100% 82%;
 
     --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 0 0% 93%;
 
-    --border: 156 7% 15%;
-    --input: 156 7% 15%;
-    --ring: 160 39% 55%;
+    --border: 248 17% 19%;
+    --input: 248 17% 19%;
+    --ring: 229 100% 74%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(163 65% 29%) 0%, hsl(163 58% 37%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(150 7% 5%) 0%, hsl(156 7% 8%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(156 7% 9%) 0%, hsl(156 7% 10%) 100%);
-    --gradient-futuristic: linear-gradient(180deg, hsl(150 7% 5%) 0%, hsl(156 7% 8%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(230 100% 58%) 0%, hsl(231 76% 50%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(249 21% 6%) 0%, hsl(246 20% 10%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(246 20% 10%) 0%, hsl(245 19% 13%) 100%);
+    --gradient-futuristic: linear-gradient(180deg, hsl(249 21% 6%) 0%, hsl(246 20% 10%) 100%);
     --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
 
     --glass-bg: rgba(255, 255, 255, 0.02);
@@ -116,6 +129,10 @@ All colors MUST be HSL.
     --shadow-elegant: 0 20px 60px rgba(0, 0, 0, 0.5);
     --shadow-glass: none;
     --shadow-glow: none;
+
+    /* Coral "pop": the one call to action per screen and the logo's dot. Ink text on it. */
+    --pop: 9 100% 62%;
+    --pop-foreground: 252 22% 9%;
   }
 }
 
@@ -288,17 +305,17 @@ All colors MUST be HSL.
     --dur-slow: 320ms;
 
     /* Surface ladder — elevation by lightness, never by shadow. */
-    --surface-raised: 150 10% 96%;
-    --surface-sunken: 150 12% 93%;
-    --hairline: 150 7% 12%;
+    --surface-raised: 228 38% 97%;
+    --surface-sunken: 228 36% 95%;
+    --hairline: 252 22% 9%;
     --hairline-strength: 0.1;
     --grain-opacity: 0.025;
   }
 
   .dark {
-    --surface-raised: 156 7% 9%;
-    --surface-sunken: 156 7% 7%;
-    --hairline: 144 16% 94%;
+    --surface-raised: 246 20% 10%;
+    --surface-sunken: 250 23% 5%;
+    --hairline: 250 30% 96%;
     --hairline-strength: 0.08;
     --grain-opacity: 0.05;
   }
@@ -311,6 +328,9 @@ All colors MUST be HSL.
   }
 
   /* Tracking tightens as type grows — the single biggest "expensive type" tell. */
+  h1, h2, h3, .text-display {
+    font-family: "Sora", "Inter Variable", Inter, system-ui, sans-serif;
+  }
   h1, .text-display {
     letter-spacing: -0.028em;
     line-height: 1.03;
@@ -331,7 +351,7 @@ All colors MUST be HSL.
     color: hsl(var(--foreground));
   }
 
-  /* One visible focus style everywhere, in jade. */
+  /* One visible focus style everywhere, in cobalt. */
   :focus-visible {
     outline: 2px solid hsl(var(--accent));
     outline-offset: 2px;

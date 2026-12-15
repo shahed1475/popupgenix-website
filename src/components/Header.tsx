@@ -110,7 +110,7 @@ const Header = () => {
             {/* Logo */}
             <Link to="/" onClick={goHome} aria-label="PopupGenix home" className="flex shrink-0 items-center space-x-3 mr-6">
               <BrandMark className="h-9 w-9 text-primary" title="PopupGenix logo" />
-              <BrandWordmark className="text-lg font-black tracking-tight" />
+              <BrandWordmark className="text-lg font-bold" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -228,7 +228,7 @@ const Header = () => {
             <div className="flex items-center justify-between h-20 px-6">
               <Link to="/" onClick={(e) => { goHome(e); setIsMenuOpen(false); }} aria-label="PopupGenix home" className="flex items-center space-x-3">
                 <BrandMark className="h-9 w-9 text-primary" title="PopupGenix logo" />
-                <BrandWordmark className="text-lg font-black tracking-tight" />
+                <BrandWordmark className="text-lg font-bold" />
               </Link>
               <button
                 onClick={() => setIsMenuOpen(false)}

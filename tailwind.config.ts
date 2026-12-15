@@ -21,6 +21,7 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['"Inter Variable"', 'Inter', '"Inter Fallback"', 'system-ui', 'sans-serif'],
+				display: ['Sora', '"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
 				mono: ['ui-monospace', '"SF Mono"', '"JetBrains Mono"', 'Menlo', 'monospace'],
 			},
 			colors: {
@@ -54,6 +55,10 @@ export default {
 				popover: {
 					DEFAULT: 'hsl(var(--popover))',
 					foreground: 'hsl(var(--popover-foreground))'
+				},
+				pop: {
+					DEFAULT: 'hsl(var(--pop))',
+					foreground: 'hsl(var(--pop-foreground))'
 				},
 				card: {
 					DEFAULT: 'hsl(var(--card))',
