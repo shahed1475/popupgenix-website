@@ -8,6 +8,8 @@ import path from "node:path";
 const SITE = "https://popupgenix.com";
 const dist = path.resolve("dist");
 const pages = JSON.parse(fs.readFileSync("src/seo/pages.json", "utf8"));
+// The home page FAQ is shown on the page (HomeFaq) and sent as FAQPage data from one file.
+pages["/"].faq = JSON.parse(fs.readFileSync("src/seo/homeFaq.json", "utf8"));
 const base = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const today = new Date().toISOString().slice(0, 10);
 
@@ -22,20 +24,22 @@ const ORG = {
   logo: `${SITE}/logo-512.png`,
   image: `${SITE}/og-image.png`,
   description: "PopupGenix builds AI front desks for clinics and small businesses: assistants that answer customers, collect booking requests and send every lead to the business.",
-  founder: { "@type": "Person", name: "Abdullah Al Fahad Sarkar" },
+  founder: { "@id": `${SITE}/#founder` },
   email: "hello@popupgenix.com",
   telephone: "+8801838580258",
   address: { "@type": "PostalAddress", streetAddress: "1209 Mountain Road PL NE, Ste R", addressLocality: "Albuquerque", addressRegion: "NM", postalCode: "87110", addressCountry: "US" },
   areaServed: "Worldwide",
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+8801838580258", email: "hello@popupgenix.com", availableLanguage: ["English"] }],
-  sameAs: ["https://www.linkedin.com/company/popupgenix", "https://x.com/popupgenix7", "https://www.facebook.com/profile.php?id=61577242150254"],
+  sameAs: ["https://www.linkedin.com/company/popupgenix", "https://x.com/popupgenix7", "https://www.facebook.com/profile.php?id=61577242150254", "https://github.com/shahed1475"],
 };
+// The founder, named as the author of every blog post so readers and AI engines see a real person behind the content.
+const FOUNDER = { "@type": "Person", "@id": `${SITE}/#founder`, name: "Abdullah Al Fahad Sarkar", alternateName: "Fahad", jobTitle: "Founder, AI and full-stack engineer", url: `${SITE}/#about`, worksFor: { "@id": `${SITE}/#organization` }, alumniOf: "Binjiang College of Nanjing University of Information Science and Technology", sameAs: ["https://github.com/shahed1475"] };
 const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "PopupGenix", publisher: { "@id": `${SITE}/#organization` }, inLanguage: "en" };
 
 function graph(route, p) {
   const g = [];
-  if (route === "/") g.push(ORG, WEBSITE);
+  if (route === "/") g.push(ORG, WEBSITE, FOUNDER);
   else g.push({ "@type": "Organization", "@id": `${SITE}/#organization`, name: "PopupGenix", url: `${SITE}/` });
   // The live server 308 redirects bare routes to their trailing slash form, so
   // every public URL we emit must already be the final one.
@@ -95,7 +99,7 @@ try {
       const route = `/blog/${post.slug}`;
       const p = { title: `${title} | PopupGenix`, description: desc, h1: title, intro: desc, points: [], kind: "blog" };
       const g = graph(route, p);
-      g["@graph"].push({ "@type": "BlogPosting", headline: title, description: desc, datePublished: post.date, dateModified: post.modified, author: { "@id": `${SITE}/#organization` }, publisher: { "@id": `${SITE}/#organization` }, mainEntityOfPage: SITE + route + "/" });
+      g["@graph"].push({ "@type": "BlogPosting", headline: title, description: desc, datePublished: post.date, dateModified: post.modified, author: { "@type": "Person", "@id": `${SITE}/#founder`, name: "Abdullah Al Fahad Sarkar", url: `${SITE}/#about` }, publisher: { "@id": `${SITE}/#organization` }, mainEntityOfPage: SITE + route + "/" });
       render(route, p, { graph: g });
       urls.push({ loc: SITE + route + "/", pri: "0.6", mod: String(post.modified).slice(0, 10) });
     }
