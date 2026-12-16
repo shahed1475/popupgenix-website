@@ -192,7 +192,7 @@ const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
             results, not jargon.
           </p>
 
-          <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
               {[null, ...categories].map((c) => {
                 const active = category === c;
@@ -251,7 +251,7 @@ const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
               to={`/blog/${featured.slug}`}
               className="group mb-14 grid overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-foreground/25 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
             >
-              <Cover post={featured} width={1100} className="aspect-[16/9] md:aspect-auto md:min-h-[360px]" />
+              <Cover post={featured} width={1100} className="aspect-[16/9] md:self-center md:border-r md:border-border" />
               <div className="flex flex-col justify-center gap-4 p-7 md:p-10">
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary">Latest article</span>
                 <h2
