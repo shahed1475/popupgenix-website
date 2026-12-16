@@ -1,250 +1,85 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { m } from "framer-motion";
-import {
-  Target,
-  Eye,
-  Heart,
-  Shield,
-  TrendingUp,
-  Sparkles,
-  Users,
-  Award,
-  ArrowRight
-} from "lucide-react";
+import { ArrowRight, Github, MapPin } from "lucide-react";
 
-const values = [
-  {
-    icon: Sparkles,
-    title: "Innovation",
-    description: "We try new ideas and the latest AI to solve real problems"
-  },
-  {
-    icon: Shield,
-    title: "Security",
-    description: "We build safe systems that protect your data and your customers"
-  },
-  {
-    icon: TrendingUp,
-    title: "Growth",
-    description: "Our solutions are built to grow as your business grows"
-  },
-  {
-    icon: Heart,
-    title: "Trust",
-    description: "We are open and honest, and we keep our promises"
-  },
-  {
-    icon: Award,
-    title: "Scalability",
-    description: "Your software keeps working well as more people use it"
-  }
+// Founder-led About. Only facts Fahad can stand behind: no client counts,
+// no team size, no awards. The photo slot shows initials until a real photo
+// is added at /public/founder.jpg (swap the <div> for an <img> then).
+const promises = [
+  { title: "You talk to the builder", body: "The person on your call is the person responsible for building and looking after your assistant." },
+  { title: "Demo before money", body: "You test a free working version built from your own website. No card, no contract." },
+  { title: "Month to month", body: "No long contract. Cancel any time with 30 days' notice, and you keep your data." },
 ];
-
-const stats = [
-  { number: "2024", label: "Founded", icon: Award },
-  { number: "100%", label: "Code Ownership", icon: Users }
-];
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
 
 const About = () => {
   return (
     <section id="about" className="py-24 md:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Who We Are */}
-        <div className="max-w-4xl mx-auto text-center mb-20">
-          <m.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.35em] text-muted-foreground mb-6"
-          >
+      <div className="max-w-6xl mx-auto px-6 lg:px-12">
+        <div className="text-center mb-14">
+          <div className="eyebrow inline-flex items-center gap-2 mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            About PopupGenix
-          </m.div>
+            Who's behind PopupGenix
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-foreground">A founder you can look up</h2>
+        </div>
 
-          <m.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black tracking-tighter mb-12 text-foreground"
-          >
-            Who We Are
-          </m.h2>
+        <div className="grid lg:grid-cols-[18rem_1fr] gap-10 items-start rounded-3xl border border-border bg-card p-8 md:p-12">
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div
+              className="flex h-40 w-40 items-center justify-center rounded-3xl bg-primary/10 text-5xl font-black tracking-tight text-primary"
+              aria-hidden="true"
+            >
+              AF
+            </div>
+            <div className="mt-5 text-xl font-bold text-foreground">Abdullah Al Fahad Sarkar</div>
+            <div className="text-sm text-muted-foreground">Founder · AI and full-stack engineer</div>
+            <div className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              Rajshahi, Bangladesh
+            </div>
+            <a
+              href="https://github.com/shahed1475?utm_source=popupgenix&utm_medium=about"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-primary/40 hover:decoration-primary"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              GitHub
+            </a>
+          </div>
 
-          <m.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="rounded-3xl border border-border bg-card p-8 md:p-12 mb-12 text-left space-y-6 dark:border-white/5 dark:bg-white/[0.02]"
-          >
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              PopupGenix is a software and AI company. We help businesses of all sizes turn their ideas into useful digital products, from websites and mobile apps to smart AI platforms. Everything we build is secure, easy to use, and ready to grow with you.
+          <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              I'm Fahad. I started PopupGenix in 2024 after earning a Bachelor of Engineering in Computer Science and
+              Technology at Binjiang College of Nanjing University of Information Science and Technology. I build multi-agent AI systems and
+              business automation with TypeScript, Python, n8n and the Claude API.
             </p>
-
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              We also build business systems. A <span className="text-foreground font-semibold">CRM</span> (Customer Relationship Management) system helps you keep track of your customers.
-              An <span className="text-foreground font-semibold">ERP</span> (Enterprise Resource Planning) system brings sales, HR, finance and stock into one place.
+            <p>
+              PopupGenix exists for one job: making sure small businesses answer every customer, even after hours. I work
+              with clinics in the UK and Europe and small businesses in the US, and I lead every project myself.
             </p>
-
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              We also make <span className="text-foreground font-semibold">SaaS products</span>, web apps, and <span className="text-foreground font-semibold">AI tools</span> for predictions, automation and image recognition.
-              Our goal is simple: help you move faster, spend less, and serve your customers better.
+            <p>
+              The products I've built for PopupGenix are public on GitHub, so you can read the code before you talk to me.
             </p>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              Everything we build for our own products is public on{" "}
-              <a
-                href="https://github.com/shahed1475?utm_source=popupgenix&utm_medium=about"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground font-semibold underline decoration-primary/40 hover:decoration-primary"
-              >
-                GitHub
-              </a>
-              . You can read our code before you ever talk to us.
-            </p>
-          </m.div>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-            {stats.map((stat, index) => {
-              const IconComponent = stat.icon;
-              return (
-                <m.div
-                  key={stat.label}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="text-center rounded-2xl border border-border bg-card p-6 dark:border-white/5 dark:bg-white/[0.02]"
-                >
-                  <div className="inline-flex p-3 rounded-xl bg-primary/10 mb-3">
-                    <IconComponent className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="text-2xl md:text-3xl font-black tracking-tight text-foreground mb-1">{stat.number}</div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">{stat.label}</div>
-                </m.div>
-              );
-            })}
           </div>
         </div>
 
-        {/* Mission & Vision */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-20">
-          <m.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-            className="p-8 md:p-10 rounded-3xl border border-border bg-card dark:border-white/5 dark:bg-white/[0.02]"
-          >
-            <div className="inline-flex p-3 rounded-xl bg-primary/10 mb-6">
-              <Target className="w-6 h-6 text-primary" />
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          {promises.map((p) => (
+            <div key={p.title} className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="text-lg font-bold text-foreground mb-2">{p.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{p.body}</p>
             </div>
-            <h3 className="text-2xl font-bold mb-4 text-foreground">Our Mission</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              To help businesses move faster, spend less, and serve customers better with technology. We make advanced AI and business software easy to use for companies of every size.
-            </p>
-          </m.div>
-
-          <m.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="p-8 md:p-10 rounded-3xl border border-border bg-card dark:border-white/5 dark:bg-white/[0.02]"
-          >
-            <div className="inline-flex p-3 rounded-xl bg-primary/10 mb-6">
-              <Eye className="w-6 h-6 text-primary" />
-            </div>
-            <h3 className="text-2xl font-bold mb-4 text-foreground">Our Vision</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              To become a trusted global leader in AI-powered software, known for quality, fresh ideas and happy clients.
-            </p>
-          </m.div>
+          ))}
         </div>
 
-        {/* Core Values */}
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="text-[11px] font-bold uppercase tracking-[0.35em] text-muted-foreground mb-4">
-              What Drives Us
-            </div>
-            <h3 className="text-3xl md:text-4xl font-black tracking-tighter mb-4 text-foreground">
-              Our Core Values
-            </h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              The ideas that guide every project we take on
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-16">
-            {values.map((value, index) => {
-              const IconComponent = value.icon;
-              return (
-                <m.div
-                  key={value.title}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-                  variants={fadeUp}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className={`p-6 rounded-2xl border border-border bg-card text-center dark:border-white/5 dark:bg-white/[0.02] md:col-span-2 ${
-                    index === values.length - 1 && values.length % 2 === 1 ? "md:col-start-2 lg:col-start-auto" : ""
-                  } ${index === 3 && values.length === 5 ? "lg:col-start-2" : ""}`}
-                >
-                  <div className="inline-flex p-3 rounded-xl bg-primary/10 mb-4">
-                    <IconComponent className="w-5 h-5 text-primary" />
-                  </div>
-                  <h4 className="text-lg font-bold mb-2 text-foreground">
-                    {value.title}
-                  </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {value.description}
-                  </p>
-                </m.div>
-              );
-            })}
-          </div>
-
-          {/* CTA - palette-inverted feature card */}
-          <m.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "0px 0px 15% 0px" }}
-            variants={fadeUp}
-            transition={{ duration: 0.6 }}
-            className="relative overflow-hidden text-center bg-foreground text-background p-12 md:p-16 rounded-3xl dark:bg-gradient-to-br dark:from-primary dark:to-[hsl(163_72%_18%)] dark:text-white"
-          >
-            <div className="absolute top-0 right-0 w-[28rem] h-[28rem] pointer-events-none" style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.28), transparent)" }} />
-            <div className="relative z-10">
-              <h3 className="text-3xl md:text-4xl font-black tracking-tighter mb-4">
-                Ready to Work With PopupGenix?
-              </h3>
-              <p className="text-background/70 dark:text-white/80 mb-8 max-w-2xl mx-auto">
-                Join the businesses that already work smarter with our AI and software.
-              </p>
-              <Link to="/contact">
-                <Button className="bg-background text-foreground hover:opacity-90 dark:bg-white dark:text-[hsl(150_7%_5%)]">
-                  Start Your Journey
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
-            </div>
-          </m.div>
+        <div className="mt-12 text-center">
+          <Link to="/contact">
+            <Button variant="outline" size="lg" className="group">
+              Talk to Fahad
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

@@ -82,7 +82,7 @@ const PrivacyPolicy = () => {
               <CardTitle className="text-3xl">🔒 Privacy Policy</CardTitle>
             </div>
             <CardDescription className="text-base">
-              Last Updated: {new Date().toLocaleDateString()}
+              Last Updated: December 16, 2026
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
@@ -125,7 +125,7 @@ const PrivacyPolicy = () => {
                 <li><strong>Payment Processors:</strong> Paddle (for secure payment processing and billing)</li>
                 <li><strong>Hosting Providers:</strong> Cloud infrastructure providers for data storage and application hosting</li>
                 <li><strong>Analytics Tools:</strong> Google Analytics and similar services for usage tracking and insights</li>
-                <li><strong>AI APIs:</strong> Third-party AI service providers (OpenAI, Google, etc.) for AI-powered features</li>
+                <li><strong>AI APIs:</strong> OpenAI powers the chat assistant on this website. Assistants we build for clients may use other AI providers, which are named in each client's agreement</li>
                 <li><strong>Email Services:</strong> Email delivery platforms for transactional and marketing emails</li>
                 <li><strong>Customer Support:</strong> Help desk and support ticket management systems</li>
               </ul>

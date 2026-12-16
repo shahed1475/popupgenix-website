@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import LeadAssistant from "@/components/LeadAssistant";
+import DataPromise from "@/components/DataPromise";
 import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
 import Footer from "@/components/Footer";
@@ -11,6 +12,7 @@ const Index = () => {
       <main id="main-content">
         <Hero />
         <LeadAssistant />
+        <DataPromise />
         <About />
         <Services />
         <Portfolio />
