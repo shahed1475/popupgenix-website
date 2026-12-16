@@ -7,6 +7,7 @@ import "@/components/BlogContent.css";
 import {
   WP_API,
   type WPPost,
+  embeddedPosts,
   formatDate,
   postCategory,
   postImage,
@@ -37,15 +38,26 @@ function setMeta(attr: { name?: string; property?: string }, content: string) {
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
-  const [post, setPost] = useState<WPPost | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Use the copy of this post that the build wrote into the page, if any.
+  const [post, setPost] = useState<WPPost | null>(() => embeddedPosts("pgx-wp-post").find((p) => p.slug === slug) ?? null);
+  const [loading, setLoading] = useState(() => !embeddedPosts("pgx-wp-post").some((p) => p.slug === slug));
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
     let alive = true;
-    setLoading(true);
+    const built = embeddedPosts("pgx-wp-post").find((p) => p.slug === slug) ?? null;
+    if (built) {
+      setPost(built);
+      setError(null);
+      setLoading(false);
+    } else {
+      setPost(null);
+      setLoading(true);
+    }
+    // Refresh from WordPress for edits made after the last build. If that call
+    // fails, keep the built copy instead of showing "not found".
     fetch(`${WP_API}/posts?slug=${encodeURIComponent(slug)}&_embed=1`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load post");
@@ -71,7 +83,7 @@ const BlogPost = () => {
         setError(null);
       })
       .catch((e: unknown) => {
-        if (alive) setError(e instanceof Error ? e.message : "Failed to load post");
+        if (alive && !built) setError(e instanceof Error ? e.message : "Failed to load post");
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -80,6 +92,12 @@ const BlogPost = () => {
       alive = false;
     };
   }, [slug]);
+
+  // A missing article must not be indexed as a normal page (Google calls that a soft 404).
+  const missing = !loading && (!!error || !post);
+  useEffect(() => {
+    setMeta({ name: "robots" }, missing ? "noindex, follow" : "index, follow, max-image-preview:large");
+  }, [missing]);
 
   const copyLink = async () => {
     try {

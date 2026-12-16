@@ -56,3 +56,17 @@ export function readingMinutes(post: WPPost): number | null {
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
+
+// The build writes each blog page's posts into the HTML (see scripts/prerender.mjs),
+// so the page shows the article without calling the WordPress API first.
+// Search engines may not be allowed to call that API, so this is what they read.
+export function embeddedPosts(id: "pgx-wp-post" | "pgx-wp-list"): WPPost[] {
+  if (typeof document === "undefined") return [];
+  try {
+    const raw = document.getElementById(id)?.textContent;
+    const data = raw ? JSON.parse(raw) : [];
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
