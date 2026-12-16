@@ -1,25 +1,45 @@
 import { BrandMark, BrandWordmark } from "@/components/BrandMark";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { scrollToTop } from "@/components/ScrollToHash";
 import { Link, useLocation } from "react-router-dom";
 import { m, AnimatePresence } from "framer-motion";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import ThemeToggle from "@/components/ThemeToggle";
 
-// Short, sentence-case menu that follows the buyer's questions: what is it,
-// can I see it, what does it cost, who are you. Service and legal pages stay
-// in the footer.
-const navigation = [
-  { name: "How it works", href: "/#lead-assistant" },
-  { name: "Demo", href: "/#demo" },
-  { name: "Pricing", href: "/pricing" },
+const navigationBefore = [
+  { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/contact" },
+  { name: "Portfolio", href: "/#portfolio" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Open Source", href: "/open-source" },
+];
+
+const navigationAfter = [{ name: "Contact", href: "/contact" }];
+const navigationEnd = [{ name: "Blog", href: "/blog" }];
+
+const serviceItems = [
+  { name: "AI & Machine Learning", href: "/services/ai-machine-learning" },
+  { name: "Custom Software Development", href: "/services/custom-software" },
+  { name: "Web Development", href: "/services/web-development" },
+  { name: "Mobile Apps", href: "/services/mobile-apps" },
+  { name: "CRM & SaaS Tools", href: "/services/crm-saas" },
+  { name: "Cloud & DevOps", href: "/services/cloud-devops" },
+];
+
+const legalItems = [
+  { name: "Terms & Conditions", href: "/terms-and-conditions" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Refund Policy", href: "/refund-policy" },
 ];
 
 const NAV_LINK_CLASS =
-  "relative text-sm font-medium text-foreground/70 transition-colors duration-300 hover:text-foreground py-2";
+  "relative text-xs font-bold uppercase tracking-[0.15em] text-foreground/70 transition-colors duration-300 hover:text-foreground py-2";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -94,8 +114,78 @@ const Header = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-6 lg:gap-8">
-              {navigation.map((item) => (
+            <div className="hidden md:flex items-center gap-5 lg:gap-9">
+              {navigationBefore.map((item) => (
+                <NavLink key={item.name} {...item} />
+              ))}
+
+              {/* Services Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  className={`${NAV_LINK_CLASS} group flex items-center gap-1 outline-none`}
+                  onMouseEnter={() => setHovered("Services")}
+                  onMouseLeave={() => setHovered(null)}
+                >
+                  <span>Services</span>
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                  {hovered === "Services" && (
+                    <m.span
+                      layoutId="nav-underline"
+                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-primary"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="border border-border min-w-[260px] bg-popover rounded-2xl p-2 shadow-elegant">
+                  {serviceItems.map((item) => (
+                    <DropdownMenuItem key={item.name} asChild className="cursor-pointer rounded-xl p-0">
+                      <Link
+                        to={item.href}
+                        className="flex items-center px-4 py-3 text-sm text-foreground rounded-xl hover:bg-secondary transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {navigationAfter.map((item) => (
+                <NavLink key={item.name} {...item} />
+              ))}
+
+              {/* Legal Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  className={`${NAV_LINK_CLASS} group flex items-center gap-1 outline-none`}
+                  onMouseEnter={() => setHovered("Legal")}
+                  onMouseLeave={() => setHovered(null)}
+                >
+                  <span>Legal</span>
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                  {hovered === "Legal" && (
+                    <m.span
+                      layoutId="nav-underline"
+                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-primary"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="border border-border min-w-[220px] bg-popover rounded-2xl p-2 shadow-elegant">
+                  {legalItems.map((item) => (
+                    <DropdownMenuItem key={item.name} asChild className="cursor-pointer rounded-xl p-0">
+                      <Link
+                        to={item.href}
+                        className="flex items-center px-4 py-3 text-sm text-foreground rounded-xl hover:bg-secondary transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {navigationEnd.map((item) => (
                 <NavLink key={item.name} {...item} />
               ))}
             </div>
@@ -152,7 +242,7 @@ const Header = () => {
 
             <div className="flex flex-col h-[calc(100%-5rem)] overflow-y-auto overscroll-contain px-6 pb-10">
               <div className="flex flex-col gap-1 pt-6">
-                {navigation.map((item, i) => (
+                {navigationBefore.map((item, i) => (
                   <m.div
                     key={item.name}
                     initial={{ opacity: 0, y: 16 }}
@@ -163,6 +253,88 @@ const Header = () => {
                       to={item.href}
                       className="block py-3 text-3xl font-bold tracking-tight text-foreground"
                       onClick={(e) => { if (item.href === "/") goHome(e); setIsMenuOpen(false); }}
+                    >
+                      {item.name}
+                    </Link>
+                  </m.div>
+                ))}
+
+                <m.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="pt-4"
+                >
+                  <div className="py-2 text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                    Services
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {serviceItems.map((item) => (
+                      <Link
+                        key={item.name}
+                        to={item.href}
+                        className="block py-2 text-lg font-medium text-muted-foreground hover:text-foreground transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </m.div>
+
+                {navigationAfter.map((item, i) => (
+                  <m.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="pt-4"
+                  >
+                    <Link
+                      to={item.href}
+                      className="block py-3 text-3xl font-bold tracking-tight text-foreground"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  </m.div>
+                ))}
+
+                <m.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="pt-4"
+                >
+                  <div className="py-2 text-[11px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                    Legal
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {legalItems.map((item) => (
+                      <Link
+                        key={item.name}
+                        to={item.href}
+                        className="block py-2 text-lg font-medium text-muted-foreground hover:text-foreground transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </m.div>
+
+                {navigationEnd.map((item, i) => (
+                  <m.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35 + i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="pt-4"
+                  >
+                    <Link
+                      to={item.href}
+                      className="block py-3 text-3xl font-bold tracking-tight text-foreground"
+                      onClick={() => setIsMenuOpen(false)}
                     >
                       {item.name}
                     </Link>
