@@ -7,8 +7,8 @@ import { ArrowRight, Github, MapPin } from "lucide-react";
 // is added at /public/founder.jpg (swap the <div> for an <img> then).
 const promises = [
   { title: "You talk to the builder", body: "The person on your call is the person responsible for building and looking after your assistant." },
-  { title: "Demo before money", body: "You test a working version built from your own website before you pay anything." },
-  { title: "Month to month", body: "No long contract. Cancel with 30 days' notice and keep your data." },
+  { title: "Demo before money", body: "You test a free working version built from your own website. No card, no contract." },
+  { title: "Month to month", body: "No long contract. Cancel any time with 30 days' notice, and you keep your data." },
 ];
 
 const About = () => {
@@ -51,7 +51,7 @@ const About = () => {
           <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
             <p>
               I'm Fahad. I started PopupGenix in 2024 after earning a Bachelor of Engineering in Computer Science and
-              Technology at Nanjing University of Information Science and Technology. I build multi-agent AI systems and
+              Technology at Binjiang College of Nanjing University of Information Science and Technology. I build multi-agent AI systems and
               business automation with TypeScript, Python, n8n and the Claude API.
             </p>
             <p>
