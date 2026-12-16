@@ -32,13 +32,16 @@ export function RouteMeta() {
     const isPrivate = path.startsWith("/admin") || path.startsWith("/portal");
     const title = page?.title ?? `Page not found | ${BRAND}`;
     const description = page?.description ?? PAGES["/"].description;
+    // The server sends bare routes to their trailing slash form, so the
+    // canonical and og:url must use that final address (not a redirect).
+    const url = SITE + (path === "/" ? "/" : `${path}/`);
 
     try {
       document.title = title;
       setMeta('meta[name="description"]', "name", "description", description);
       setMeta('meta[property="og:title"]', "property", "og:title", title);
       setMeta('meta[property="og:description"]', "property", "og:description", description);
-      setMeta('meta[property="og:url"]', "property", "og:url", SITE + path);
+      setMeta('meta[property="og:url"]', "property", "og:url", url);
       setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
       // Unknown pages and private areas should not be indexed.
       setMeta('meta[name="robots"]', "name", "robots", page && !isPrivate ? "index, follow" : "noindex, nofollow");
@@ -49,7 +52,7 @@ export function RouteMeta() {
         canonical.rel = "canonical";
         document.head.appendChild(canonical);
       }
-      canonical.href = SITE + path;
+      canonical.href = url;
     } catch {
       // Meta tags are only for search engines; never let them break the page.
     }

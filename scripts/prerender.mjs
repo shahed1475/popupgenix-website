@@ -74,7 +74,9 @@ function render(route, p, extra = {}) {
   rep(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
   rep(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(p.title)}" />\n    <meta name="twitter:description" content="${esc(p.description)}" />\n    <meta name="robots" content="index, follow, max-image-preview:large" />`);
   rep(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ld(extra.graph || graph(route, p)));
-  rep(/<div id="root"><\/div>/, `<div id="root">${extra.body || body(route, p)}</div>`);
+  // Page data for React goes before #root, because React replaces what is inside #root.
+  const data = extra.data ? `<script type="application/json" id="${extra.data.id}">${JSON.stringify(extra.data.posts).replace(/</g, "\\u003c")}</script>` : "";
+  rep(/<div id="root"><\/div>/, `${data}<div id="root">${extra.body || body(route, p)}</div>`);
   const out = route === "/" ? path.join(dist, "index.html") : path.join(dist, route.slice(1), "index.html");
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, h);
@@ -92,9 +94,23 @@ urls.push({ loc: SITE + "/demo/", pri: "0.8" });
 // Blog posts from WordPress (optional: skipped if the site cannot be reached).
 try {
   const WP = process.env.WP_SITE || "shahedalfahad19-xvmtl.wordpress.com";
-  const res = await fetch(`https://public-api.wordpress.com/wp/v2/sites/${WP}/posts?per_page=50&_fields=slug,title,excerpt,date,modified`, { signal: AbortSignal.timeout(8000) });
+  const res = await fetch(`https://public-api.wordpress.com/wp/v2/sites/${WP}/posts?per_page=50&_embed=1`, { signal: AbortSignal.timeout(15000) });
   if (res.ok) {
     const posts = await res.json();
+    // Only the fields the blog pages use (see src/lib/blog.ts WPPost).
+    const slim = (post, withContent) => ({
+      id: post.id, slug: post.slug, link: post.link, date: post.date,
+      title: { rendered: post.title?.rendered || "" },
+      excerpt: { rendered: post.excerpt?.rendered || "" },
+      ...(withContent ? { content: { rendered: post.content?.rendered || "" } } : {}),
+      featured_media: post.featured_media || 0,
+      ...(post.jetpack_featured_media_url ? { jetpack_featured_media_url: post.jetpack_featured_media_url } : {}),
+      _embedded: {
+        "wp:featuredmedia": (post._embedded?.["wp:featuredmedia"] || []).filter((m) => m && m.source_url).map((m) => ({ source_url: m.source_url, alt_text: m.alt_text || "" })),
+        "wp:term": (post._embedded?.["wp:term"] || []).map((group) => (Array.isArray(group) ? group : []).map((t) => ({ id: t.id, name: t.name, slug: t.slug, taxonomy: t.taxonomy }))),
+      },
+    });
+    const fallbackStyle = "max-width:760px;margin:0 auto;padding:96px 24px;background:#0D0F0E;color:#EDF2EF;font-family:Inter,Arial,sans-serif;line-height:1.6;min-height:100vh";
     const strip = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/&#8217;/g, "'").replace(/&amp;/g, "&").replace(/&#\d+;/g, "").replace(/\s+/g, " ").trim();
     for (const post of posts) {
       const title = strip(post.title.rendered);
@@ -103,8 +119,18 @@ try {
       const p = { title: `${title} | PopupGenix`, description: desc, h1: title, intro: desc, points: [], kind: "blog" };
       const g = graph(route, p);
       g["@graph"].push({ "@type": "BlogPosting", headline: title, description: desc, datePublished: post.date, dateModified: post.modified, author: { "@type": "Person", "@id": `${SITE}/#founder`, name: "Abdullah Al Fahad Sarkar", url: `${SITE}/#about` }, publisher: { "@id": `${SITE}/#organization` }, mainEntityOfPage: SITE + route + "/" });
-      render(route, p, { graph: g });
+      // The full article goes into the HTML, so search engines can read it
+      // without running JavaScript or calling the WordPress API.
+      const article = `<main id="seo-fallback" style="${fallbackStyle}"><article><h1 style="font-size:2rem;margin:0 0 16px">${esc(title)}</h1><p><time datetime="${esc(post.date)}">${esc(String(post.date).slice(0, 10))}</time> · Fahad, PopupGenix</p>${post.content?.rendered || `<p>${esc(desc)}</p>`}</article><nav style="margin-top:32px;color:#5FB89A"><a href="/blog/">All articles</a> · <a href="/contact/">Contact</a></nav></main>`;
+      render(route, p, { graph: g, body: article, data: { id: "pgx-wp-post", posts: [slim(post, true)] } });
       urls.push({ loc: SITE + route + "/", pri: "0.6", mod: String(post.modified).slice(0, 10) });
+    }
+    // The blog list page gets every post title and link in its HTML too.
+    if (pages["/blog"] && posts.length) {
+      const bp = pages["/blog"];
+      const items = posts.map((post) => `<li><a href="/blog/${esc(post.slug)}/">${esc(strip(post.title.rendered))}</a> <span>${esc(strip(post.excerpt.rendered).slice(0, 155))}</span></li>`).join("");
+      const list = `<main id="seo-fallback" style="${fallbackStyle}"><h1 style="font-size:2rem;margin:0 0 16px">${esc(bp.h1)}</h1><p>${esc(bp.intro)}</p><ul>${items}</ul></main>`;
+      render("/blog", bp, { body: list, data: { id: "pgx-wp-list", posts: posts.map((post) => slim(post, false)) } });
     }
     console.log(`prerender: ${posts.length} blog posts`);
   }

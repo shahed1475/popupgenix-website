@@ -7,6 +7,7 @@ import {
   WP_API,
   WP_SITE,
   type WPPost,
+  embeddedPosts,
   formatDate,
   postCategory,
   postImage,
@@ -18,8 +19,11 @@ import {
 const POSTS_URL = `${WP_API}/posts?per_page=30&_embed=1`;
 const POSTS_CACHE_KEY = "pgx-blog-posts-v1";
 
-// Show the last list instantly, then refresh it from WordPress in the background.
+// Show the list the build wrote into the page (or the last cached list)
+// instantly, then refresh it from WordPress in the background.
 function readCachedPosts(): WPPost[] {
+  const built = embeddedPosts("pgx-wp-list");
+  if (built.length > 0) return built;
   try {
     const raw = localStorage.getItem(POSTS_CACHE_KEY);
     const data = raw ? JSON.parse(raw) : [];
@@ -105,7 +109,7 @@ const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
     setMeta({ name: "twitter:title" }, title);
     setMeta({ name: "twitter:description" }, description);
 
-    const canonHref = `https://popupgenix.com${adminLogin ? "/blog/admin-login" : "/blog"}`;
+    const canonHref = `https://popupgenix.com${adminLogin ? "/blog/admin-login/" : "/blog/"}`;
     let canon = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canon) {
       canon = document.createElement("link");
