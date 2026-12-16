@@ -21,7 +21,10 @@ const navigationBefore = [
 ];
 
 const navigationAfter = [{ name: "Contact", href: "/contact" }];
-const navigationEnd = [{ name: "Blog", href: "/blog" }];
+const navigationEnd = [
+  { name: "Blog", href: "/blog" },
+  { name: "Live demo", href: "/demo/" },
+];
 
 const serviceItems = [
   { name: "AI & Machine Learning", href: "/services/ai-machine-learning" },
@@ -80,6 +83,7 @@ const Header = () => {
   const NavLink = ({ name, href }: { name: string; href: string }) => (
     <Link
       to={href}
+      reloadDocument={href.startsWith("/demo")}
       onClick={href === "/" ? goHome : undefined}
       className={NAV_LINK_CLASS}
       onMouseEnter={() => setHovered(name)}
@@ -333,6 +337,7 @@ const Header = () => {
                   >
                     <Link
                       to={item.href}
+                      reloadDocument={item.href.startsWith("/demo")}
                       className="block py-3 text-3xl font-bold tracking-tight text-foreground"
                       onClick={() => setIsMenuOpen(false)}
                     >

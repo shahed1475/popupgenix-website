@@ -22,6 +22,10 @@ Serves: clinics in the UK and Europe, and small businesses in the US outside hea
 3. The business approves every answer; the assistant goes live, usually within 5 days.
 4. A short weekly report of the enquiries it caught.
 
+## Live demo
+
+- [Live demo: AI front desk for a fictional dental clinic](https://popupgenix.com/demo/): chat with the assistant after hours and watch requests reach the clinic's inbox.
+
 ## Pricing and terms
 - Starter plan from $500 per month; scope agreed in writing. Projects and enterprise by custom quote: https://popupgenix.com/pricing
 - Month to month; cancel any time with 30 days' notice; the client keeps their data.

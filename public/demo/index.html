@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo: AI front desk for a dental clinic | PopupGenix</title>
+<meta name="description" content="Try the PopupGenix AI front desk on a fictional dental clinic. Ask about hours and prices, report a toothache, or request an appointment, and watch each request reach the clinic's inbox.">
+<link rel="canonical" href="https://popupgenix.com/demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live demo: AI front desk for a dental clinic">
+<meta property="og:description" content="Chat with an AI front desk after hours and watch the booking request reach the clinic. A PopupGenix demo with a fictional clinic.">
+<meta property="og:url" content="https://popupgenix.com/demo/">
+<meta property="og:image" content="https://popupgenix.com/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Live demo: AI front desk for a dental clinic","url":"https://popupgenix.com/demo/","description":"An interactive demo of the PopupGenix AI front desk for a fictional dental clinic.","publisher":{"@type":"Organization","name":"PopupGenix","url":"https://popupgenix.com/"}}</script>
+<style>
+@font-face{font-family:Sora;src:url(/fonts/sora-latin-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0d14);--ink:light-dark(#14121c,#f3f2f8);--soft:light-dark(#5b5870,#a9a6bd);--cloud:light-dark(#f1f3fa,#1b1a26);--line:light-dark(#e2e4ee,#2a2838);--co:#2b4eff;--coral:#ff5a3c;--card:light-dark(#fff,#15141e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;margin:0;line-height:1.1}
+a{color:var(--co)}
+.bar{background:#14121c;color:#fff;font-size:14px;padding:9px 16px;text-align:center}
+.bar b{color:#ffb4a5;font-weight:600}
+header{max-width:1240px;margin:0 auto;padding:22px 16px 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Sora,Arial,sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.hnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.intro{max-width:1240px;margin:0 auto;padding:10px 16px 20px}
+.intro h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;max-width:18ch}
+.intro p{color:var(--soft);max-width:62ch;margin:12px 0 0;font-size:17px}
+.stage{background:var(--cloud);border-block:1px solid var(--line)}
+.grid{max-width:1240px;margin:0 auto;padding:28px 16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.site{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(20,18,28,.45)}
+.site-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.clinic{font:700 17px Sora,Arial,sans-serif;display:flex;align-items:center;gap:8px}
+.tooth{width:28px;height:28px;border-radius:8px;background:#e8fff6;display:grid;place-items:center}
+.closed{font-size:13px;background:#ffe9e4;color:#8a2412;padding:4px 10px;border-radius:99px;font-weight:600}
+.chat{height:min(560px,70vh);display:flex;flex-direction:column}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:84%;padding:10px 14px;border-radius:16px;font-size:15px;white-space:pre-line}
+.bot{background:var(--cloud);border-bottom-left-radius:4px;align-self:flex-start}
+.me{background:var(--co);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.chips button{font:500 14px Inter,Arial,sans-serif;border:1.5px solid var(--co);color:var(--co);background:transparent;border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer}
+.chips button:hover{background:var(--co);color:#fff}
+form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+input{flex:1;font:16px Inter,Arial,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.send{background:var(--coral);color:#14121c;border:0;border-radius:12px;font:600 15px Inter,Arial,sans-serif;padding:0 18px;min-height:44px;cursor:pointer}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}.log{scroll-behavior:auto}}
+.desk h2{font-size:22px}.desk>p{color:var(--soft);margin:6px 0 14px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font:700 26px Sora,Arial,sans-serif}
+.stat span{font-size:13px;color:var(--soft)}
+.inbox{display:flex;flex-direction:column;gap:10px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
+.lead h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{font:600 12px Inter,Arial,sans-serif;padding:3px 9px;border-radius:99px;background:#e6ebff;color:#1a33b8}
+.tag.urgent{background:#ffe2dc;color:#8a2412}
+.lead dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:3px 8px;margin:10px 0 0}
+.lead dt{color:var(--soft)}.lead dd{margin:0;overflow-wrap:anywhere}
+.wa{margin-top:10px;background:#e7f8ee;color:#0d4d2c;border-radius:10px;padding:8px 10px;font-size:13px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--soft);font-size:14px}
+.how{max-width:1240px;margin:0 auto;padding:36px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr)}}
+.step b{display:block;font:600 17px Sora,Arial,sans-serif;margin-bottom:4px}.step p{margin:0;color:var(--soft);font-size:15px}
+.cta{background:#14121c;color:#fff}
+.cta div{max-width:1240px;margin:0 auto;padding:40px 16px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta h2{font-size:clamp(24px,3.5vw,34px);max-width:22ch}.cta p{color:#c9c6d8;margin:8px 0 0;max-width:56ch}
+.btn{display:inline-block;background:var(--coral);color:#14121c;font-weight:600;text-decoration:none;padding:13px 20px;border-radius:12px}
+.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;font:500 14px Inter,Arial,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer;text-decoration:none}
+footer{max-width:1240px;margin:0 auto;padding:18px 16px 30px;font-size:13px;color:var(--soft)}
+.sr{position:absolute;left:-9999px}
+</style></head><body>
+<div class="bar">Demo only. <b>Maple Street Dental is a fictional clinic</b>, and nothing you type here is sent anywhere.</div>
+<header>
+  <a class="brand" href="/" aria-label="PopupGenix home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H15l-7 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#2b4eff"/><rect x="9" y="14" width="16" height="3" rx="1.5" fill="#fff"/><rect x="9" y="20" width="10" height="3" rx="1.5" fill="#fff"/><circle cx="33" cy="7" r="5.5" fill="#ff5a3c"/></svg>popupgenix</a>
+  <div class="hnav"><button class="ghost" id="reset" type="button">Restart demo</button><a class="ghost" href="/contact/">Contact</a></div>
+</header>
+<main>
+<section class="intro">
+  <h1>Your front desk, open all night</h1>
+  <p>It's Saturday night and the clinic is closed. Chat with the AI assistant the way a new patient would, then watch each request land in the front desk inbox, ready for Monday morning.</p>
+</section>
+<section class="stage" aria-label="Interactive demo"><div class="grid">
+  <div class="site" aria-label="Clinic website chat">
+    <div class="site-top">
+      <div class="clinic"><span class="tooth"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c-2.8 0-4.5 2.4-4 5.5.4 2.6 1.4 4.3 1.9 7 .5 3 1.3 5.5 2.8 5.5s1.6-3 2.3-5.4c.4-1.3 1.2-1.3 1.6 0 .7 2.4.8 5.4 2.3 5.4s2.3-2.5 2.8-5.5c.5-2.7 1.5-4.4 1.9-7C21.5 5.4 19.8 3 17 3c-2 0-3 1-5 1S9 3 7 3z" fill="#0f9d6b"/></svg></span>Maple Street Dental</div>
+      <span class="closed">Closed now, Sat 10:42 PM</span>
+    </div>
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form id="f"><label for="q" class="sr">Message</label><input id="q" autocomplete="off" placeholder="Type a question, like 'are you taking NHS patients?'"><button class="send" type="submit">Send</button></form>
+    </div>
+  </div>
+  <aside class="desk">
+    <h2>What the clinic sees</h2>
+    <p>Every conversation becomes a request with the patient's details, and the team gets a WhatsApp alert.</p>
+    <div class="stats"><div class="stat"><b id="s1">0</b><span>requests tonight</span></div><div class="stat"><b id="s2">0</b><span>questions answered</span></div><div class="stat"><b id="s3">0 s</b><span>average reply</span></div></div>
+    <div class="inbox" id="inbox"><div class="empty">No requests yet. Request an appointment in the chat to see one arrive.</div></div>
+  </aside>
+</div></section>
+<section class="how" aria-label="How it works">
+  <div class="step"><b>1. Set up from your clinic</b><p>Your services, hours and prices, taken from your website and a short call. You approve every answer.</p></div>
+  <div class="step"><b>2. Answers in seconds</b><p>On your website and WhatsApp, day and night. It says it's an AI in its first message.</p></div>
+  <div class="step"><b>3. Takes the request</b><p>Name, phone, reason for visit and preferred time, checked before it's sent. No medical history in chat.</p></div>
+  <div class="step"><b>4. Hands over to your team</b><p>Requests go to your inbox or a sheet. Anything clinical goes to a person, never to the AI.</p></div>
+</section>
+<section class="cta"><div>
+  <div><h2>Want to see this with your own clinic's details?</h2><p>Send us your website and we'll set up a free working version from it, so you can test it before deciding anything. No card, no contract.</p></div>
+  <a class="btn" href="/contact/">Ask for your free demo</a>
+</div></section>
+</main>
+<footer>Built by Fahad at PopupGenix. The clinic, prices and patients in this demo are made up. A live assistant never gives medical advice and points urgent cases to a person, NHS 111 or 999.</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const log=$('log'),chipsEl=$('chips'),inbox=$('inbox');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st,leads=[],answered=0,times=[];
+const MAIN=['Book an appointment','Opening hours','Are you taking NHS patients?','I have a toothache','Teeth whitening price','First visit info'];
+const KB={
+ hours:'We\'re open Monday to Thursday 8:30 AM to 5:30 PM and Friday 8:30 AM to 1 PM. We\'re closed at weekends, but I can take your appointment request now and the team will confirm it first thing Monday.',
+ nhs:'We\'re taking new private patients now, and we keep a waiting list for NHS places. Tell me which you\'d like when you book, and the team will let you know what\'s available.',
+ plan:'We accept Denplan, and with other dental insurance you pay on the day and claim it back. The team can give you a receipt with everything your insurer needs.',
+ whitening:'In-surgery whitening is £399 and home whitening trays are £249, after a check-up to make sure whitening is right for you. Would you like to request a whitening consultation?',
+ first:'A first private visit is a full check-up with X-rays if needed, about 45 minutes, for £65. Please bring a list of any medicines you take and arrive five minutes early.',
+ cleaning:'A hygienist appointment takes about 30 minutes and costs £75.',
+ kids:'Yes, children are very welcome, and their first visits are short and gentle. A parent stays in the room.',
+ parking:'There\'s free parking behind the building, and the entrance is step-free.',
+ cancel:'No problem. Tell me your name and the appointment you want to change, and the team will contact you on Monday morning. We ask for 24 hours\' notice for changes.',
+ price:'Common private prices: check-up £65, hygienist £75, white filling from £140, home whitening from £249. Your dentist will confirm the exact cost before any treatment.'
+};
+function now(){return 'Sat 10:'+String(42+Math.min(17,leads.length*3+Math.floor(answered/2))).padStart(2,'0')+' PM'}
+function add(t,who){const d=document.createElement('div');d.className='m '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function chips(list){chipsEl.innerHTML=list.map(c=>'<button type="button">'+esc(c)+'</button>').join('')}
+function say(t,next){const ty=document.createElement('div');ty.className='m bot';ty.innerHTML='<span class="typing" aria-label="typing"><i></i><i></i><i></i></span>';log.appendChild(ty);log.scrollTop=log.scrollHeight;const ms=500+Math.min(900,t.length*6);setTimeout(()=>{ty.remove();add(t,'bot');times.push(ms/1000);stats();if(next)chips(next)},ms)}
+function stats(){$('s1').textContent=leads.length;$('s2').textContent=answered;const a=times.length?times.reduce((x,y)=>x+y,0)/times.length:0;$('s3').textContent=a.toFixed(1)+' s'}
+function days(){const out=[],base=new Date();const n=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];for(let i=2;out.length<4;i++){const d=new Date(base);d.setDate(base.getDate()+i);if(d.getDay()>0&&d.getDay()<6)out.push(n[d.getDay()]+' '+d.getDate()+' '+mo[d.getMonth()])}return out}
+function start(){st={mode:null,b:{}};log.innerHTML='';say('Hi, I\'m the AI assistant for Maple Street Dental. The surgery is closed right now, but I can answer questions and take your appointment request so the team can confirm it on Monday morning. How can I help?',MAIN)}
+function topic(q){q=q.toLowerCase();
+ if(/swell|bleed|broke|broken|knocked|pain|hurt|ache|emergenc|abscess/.test(q))return'urgent';
+ if(/book|appoint|schedule|visit|come in|slot|see the dentist|available/.test(q))return'book';
+ if(/hour|open|close|when are you|weekend|saturday|sunday|monday/.test(q))return'hours';
+ if(/nhs|new patient|taking patients|register/.test(q))return'nhs';
+ if(/insur|denplan|plan|cover|claim/.test(q))return'plan';
+ if(/whiten/.test(q))return'whitening';
+ if(/first|bring/.test(q))return'first';
+ if(/clean|hygien|scale|polish/.test(q))return'cleaning';
+ if(/kid|child|son|daughter|baby/.test(q))return'kids';
+ if(/park|where|address|wheelchair|access/.test(q))return'parking';
+ if(/cancel|reschedul|change my/.test(q))return'cancel';
+ if(/price|cost|how much|£|fee|cheap/.test(q))return'price';
+ return null}
+const FLOW=[
+ ['reason','What\'s the visit for?',['Check-up','Hygienist','Whitening consultation','Tooth pain','Something else']],
+ ['who','Have you been to Maple Street Dental before?',['I\'m a new patient','I\'m an existing patient']],
+ ['day','Which day suits you best? These are the next open days.',null],
+ ['time','Morning or afternoon?',['Morning (8:30 to 12)','Afternoon (12 to 5:30)','Any time']],
+ ['name','Great. What\'s your full name?',null],
+ ['phone','And the best phone number to reach you?',null],
+ ['email','Your email, so we can send a confirmation? You can say "skip".',null],
+ ['type','Would you like private treatment, or to join the NHS waiting list?',['Private','NHS waiting list','Denplan','Not sure']]
+];
+function ask(i){st.i=i;const [k,t,c]=FLOW[i];say(t,k==='day'?days():(c||[]))}
+function bookStep(v){const [k]=FLOW[st.i];v=v.trim();
+ if(k==='name'&&v.split(/\s+/).length<2){say('Could I have your first and last name, please?',[]);return}
+ if(k==='phone'&&v.replace(/\D/g,'').length<7){say('That number looks short. Could you send it again with the area code?',[]);return}
+ if(k==='email'&&!/skip/i.test(v)&&!/^\S+@\S+\.\S+$/.test(v)){say('That email doesn\'t look complete. Try again, or say "skip".',[]);return}
+ st.b[k]=(k==='email'&&/skip/i.test(v))?'not given':k==='who'?(/new/i.test(v)?'New patient':'Existing patient'):v;
+ if(st.i<FLOW.length-1){ask(st.i+1);return}
+ const b=st.b;say('Here\'s your request:\n'+b.reason+', '+b.day+', '+b.time.toLowerCase()+'\n'+b.name+', '+b.phone+'\nType: '+b.type+'\n\nShall I send it to the front desk?',['Yes, send it','Start over']);st.mode='confirm'}
+function lead(o){leads.unshift(o);inbox.innerHTML=leads.map(l=>'<article class="lead"><h3><span>'+esc(l.name)+'</span><span class="tag'+(l.urgent?' urgent':'')+'">'+(l.urgent?'Urgent callback':'Appointment request')+'</span></h3><dl>'+l.rows.map(r=>'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl><div class="wa">WhatsApp alert sent to the front desk, '+esc(l.at)+'</div></article>').join('');stats()}
+function handle(v){add(v,'me');chipsEl.innerHTML='';
+ if(/^start over$/i.test(v)){st={mode:'book',b:{}};ask(0);return}
+ if(st.mode==='confirm'){
+  if(/yes|send|ok|sure/i.test(v)){const b=st.b;lead({name:b.name,at:now(),rows:[['Reason',b.reason],['Patient',b.who],['Prefers',b.day+', '+b.time],['Phone',b.phone],['Email',b.email],['Type',b.type]]});st={mode:null,b:{}};say('Done. Your request is with the front desk, and they\'ll call or text to confirm on Monday morning. Is there anything else I can help with?',['Opening hours','Are you taking NHS patients?','No, that\'s all'])}
+  else{st={mode:null,b:{}};say('No problem, I haven\'t sent anything. What would you like to do?',MAIN)}return}
+ if(st.mode==='urgent'){
+  if(!st.u){if(v.split(/\s+/).length<2){say('Could I have your first and last name?',[]);return}st.u={name:v};say('Thank you. And the best number for the team to call you back?',[]);return}
+  if(v.replace(/\D/g,'').length<7){say('That number looks short. Could you send it again with the area code?',[]);return}
+  lead({urgent:true,name:st.u.name,at:now(),rows:[['Reason','Tooth pain, reported after hours'],['Phone',v],['Next step','Team to call back first thing']]});st={mode:null,b:{}};
+  say('I\'ve flagged this as urgent, so the team will see it first when the surgery opens. For urgent dental advice before then, you can call NHS 111. If swelling spreads, or it gets hard to breathe or swallow, call 999 now.',['Opening hours','No, that\'s all']);return}
+ if(st.mode==='book'){bookStep(v);return}
+ if(/^no,? that'?s all|^no thanks|^thanks|^thank you/i.test(v)){say('You\'re welcome. Have a good night, and we\'ll be in touch on Monday.',['Book an appointment']);return}
+ const t=topic(v);
+ if(t==='book'){st={mode:'book',b:{}};ask(0);return}
+ if(t==='urgent'){st={mode:'urgent',b:{}};answered++;say('I\'m sorry you\'re in pain. If you have swelling that\'s spreading, a high temperature, or trouble breathing or swallowing, call 999 or go to A&E now. For urgent dental advice out of hours, you can call NHS 111.\n\nOtherwise I\'ll flag this as urgent for the team. What\'s your full name?',[]);return}
+ if(t){answered++;say(KB[t],t==='whitening'?['Yes, book a consultation','Opening hours']:['Book an appointment','Are you taking NHS patients?','Opening hours']);return}
+ say('I\'m not sure about that one, so I\'ll pass it to the team rather than guess. I can also help with appointments, opening hours and prices.',MAIN)
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';handle(v)});
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v=b.textContent;if(v==='Yes, book a consultation'){add(v,'me');chipsEl.innerHTML='';st={mode:'book',b:{reason:'Whitening consultation'}};ask(1);return}
+ if(st.mode==='book'&&FLOW[st.i]){add(v,'me');chipsEl.innerHTML='';bookStep(v);return}handle(v)});
+$('reset').addEventListener('click',()=>{leads=[];answered=0;times=[];inbox.innerHTML='<div class="empty">No requests yet. Request an appointment in the chat to see one arrive.</div>';stats();start()});
+start();
+}
+</script>
+</body></html>

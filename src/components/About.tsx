@@ -73,7 +73,13 @@ const About = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+          <a href="/demo/">
+            <Button size="lg" className="group">
+              Try the live demo
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </a>
           <Link to="/contact">
             <Button variant="outline" size="lg" className="group">
               Talk to Fahad
