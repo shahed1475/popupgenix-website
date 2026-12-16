@@ -34,7 +34,7 @@ const categories: Category[] = [
         what: "Shows which AI crawlers read your website, why they came, and which pages they took. Edge sensor plus a dashboard with login-free demo.",
         status: "Live now",
         repo: "https://github.com/shahed1475/ai-bot-visit-tracker" + UTM + "&utm_campaign=ai-bot-tracker",
-        live: "https://ai-bot-tracker.abdullah-al-fahad.workers.dev",
+        live: "https://aibots.popupgenix.com",
       },
       {
         name: "Studio",
