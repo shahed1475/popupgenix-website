@@ -28,12 +28,12 @@ export function HeroVisual({ className, style }: { className?: string; style?: R
       >
         <defs>
           <radialGradient id="mesh-core" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="hsl(var(--primary-glow))" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.15" />
+            <stop offset="0%" stopColor="hsl(var(--mesh-glow))" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="hsl(var(--mesh))" stopOpacity="0.15" />
           </radialGradient>
           <linearGradient id="mesh-link" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="hsl(var(--primary-glow))" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="hsl(var(--mesh-glow))" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="hsl(var(--mesh))" stopOpacity="0.1" />
           </linearGradient>
         </defs>
 
@@ -91,17 +91,17 @@ export function HeroVisual({ className, style }: { className?: string; style?: R
           cx="240"
           cy="240"
           r="62"
-          stroke="hsl(var(--primary-glow))"
+          stroke="hsl(var(--mesh-glow))"
           strokeOpacity="0.3"
           strokeWidth="1"
         />
 
         {/* The mark, at the centre of its own network */}
         <g transform="translate(240 240) scale(0.33) translate(-128 -128)">
-          <rect x="39" y="39" width="106" height="58" rx="14" fill="hsl(var(--primary-glow))" />
-          <rect x="159" y="39" width="58" height="106" rx="14" fill="hsl(var(--primary-glow))" />
-          <rect x="111" y="159" width="106" height="58" rx="14" fill="hsl(var(--primary-glow))" />
-          <rect x="39" y="111" width="58" height="106" rx="14" fill="hsl(var(--primary-glow))" />
+          <rect x="39" y="39" width="106" height="58" rx="14" fill="hsl(var(--mesh-glow))" />
+          <rect x="159" y="39" width="58" height="106" rx="14" fill="hsl(var(--mesh-glow))" />
+          <rect x="111" y="159" width="106" height="58" rx="14" fill="hsl(var(--mesh-glow))" />
+          <rect x="39" y="111" width="58" height="106" rx="14" fill="hsl(var(--mesh-glow))" />
         </g>
 
         {/* Agents */}
@@ -111,7 +111,7 @@ export function HeroVisual({ className, style }: { className?: string; style?: R
               cx={n.cx}
               cy={n.cy}
               r={n.r + 9}
-              fill="hsl(var(--primary))"
+              fill="hsl(var(--mesh))"
               fillOpacity="0.09"
             />
             <circle cx={n.cx} cy={n.cy} r={n.r} fill="hsl(var(--background))" />
@@ -119,11 +119,11 @@ export function HeroVisual({ className, style }: { className?: string; style?: R
               cx={n.cx}
               cy={n.cy}
               r={n.r}
-              stroke="hsl(var(--primary-glow))"
+              stroke="hsl(var(--mesh-glow))"
               strokeOpacity="0.65"
               strokeWidth="1.5"
             />
-            <circle cx={n.cx} cy={n.cy} r={n.r / 3} fill="hsl(var(--primary-glow))" />
+            <circle cx={n.cx} cy={n.cy} r={n.r / 3} fill="hsl(var(--mesh-glow))" />
           </g>
         ))}
       </svg>

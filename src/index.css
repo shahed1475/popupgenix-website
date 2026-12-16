@@ -18,25 +18,25 @@ All colors MUST be HSL.
 @layer base {
   /* ── Light Theme ── */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 252 22% 9%;
+    --background: 144 16% 97%;
+    --foreground: 150 7% 5%;
 
     --card: 0 0% 100%;
-    --card-foreground: 252 22% 9%;
+    --card-foreground: 0 0% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 252 22% 9%;
+    --popover-foreground: 0 0% 7%;
 
     /* Cobalt: the assistant's colour (chat bubbles, links, primary buttons) */
     --primary: 230 100% 58%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 231 76% 50%;
 
-    --secondary: 227 47% 96%;
-    --secondary-foreground: 252 22% 9%;
+    --secondary: 150 12% 94%;
+    --secondary-foreground: 0 0% 7%;
 
-    --muted: 227 47% 96%;
-    --muted-foreground: 248 12% 39%;
+    --muted: 150 12% 94%;
+    --muted-foreground: 152 6% 38%;
 
     /* Accent mirrors primary; coral lives in --pop below */
     --accent: 230 100% 58%;
@@ -46,11 +46,14 @@ All colors MUST be HSL.
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 26% 91%;
-    --input: 230 26% 91%;
+    --border: 150 10% 88%;
+    --input: 150 10% 88%;
     --ring: 230 100% 58%;
 
     --radius: 0.75rem;
+    /* Hero 3D area keeps its original emerald so the robot blends as before. */
+    --mesh: 163 65% 29%;
+    --mesh-glow: 163 62% 23%;
     /* Coral "pop": the one call to action per screen and the logo's dot. Ink text on it. */
     --pop: 9 100% 62%;
     --pop-foreground: 252 22% 9%;
@@ -58,9 +61,9 @@ All colors MUST be HSL.
 
     /* Gradients (kept subtle/monochrome for legacy usages) */
     --gradient-primary: linear-gradient(135deg, hsl(230 100% 58%) 0%, hsl(231 76% 50%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(227 47% 96%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(144 16% 97%) 0%, hsl(150 12% 94%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(240 9% 98%) 100%);
-    --gradient-futuristic: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(227 47% 96%) 100%);
+    --gradient-futuristic: linear-gradient(180deg, hsl(144 16% 97%) 0%, hsl(150 12% 94%) 100%);
     --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4));
 
     /* Glassmorphism — restrained, used only for nav blur */
@@ -83,40 +86,43 @@ All colors MUST be HSL.
 
   /* ── Dark Theme (default) — near-black, not pure black ── */
   .dark {
-    --background: 249 21% 6%;
-    --foreground: 250 30% 96%;
+    --background: 150 7% 5%;
+    --foreground: 144 16% 94%;
 
-    --card: 246 20% 10%;
-    --card-foreground: 250 30% 96%;
+    --card: 156 7% 9%;
+    --card-foreground: 144 16% 94%;
 
-    --popover: 246 20% 10%;
-    --popover-foreground: 250 30% 96%;
+    --popover: 156 7% 9%;
+    --popover-foreground: 144 16% 94%;
+
+    --mesh: 163 65% 29%;
+    --mesh-glow: 160 39% 55%;
 
     --primary: 230 100% 58%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 229 100% 74%;
 
-    --secondary: 245 19% 13%;
-    --secondary-foreground: 250 30% 96%;
+    --secondary: 156 7% 13%;
+    --secondary-foreground: 144 16% 94%;
 
-    --muted: 245 19% 13%;
-    --muted-foreground: 248 15% 70%;
+    --muted: 156 7% 13%;
+    --muted-foreground: 150 8% 66%;
 
     --accent: 229 100% 74%;
-    --accent-foreground: 249 21% 6%;
+    --accent-foreground: 150 7% 5%;
     --accent-glow: 229 100% 82%;
 
     --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 0 0% 93%;
 
-    --border: 248 17% 19%;
-    --input: 248 17% 19%;
+    --border: 156 7% 15%;
+    --input: 156 7% 15%;
     --ring: 229 100% 74%;
 
     --gradient-primary: linear-gradient(135deg, hsl(230 100% 58%) 0%, hsl(231 76% 50%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(249 21% 6%) 0%, hsl(246 20% 10%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(246 20% 10%) 0%, hsl(245 19% 13%) 100%);
-    --gradient-futuristic: linear-gradient(180deg, hsl(249 21% 6%) 0%, hsl(246 20% 10%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(150 7% 5%) 0%, hsl(156 7% 8%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(156 7% 9%) 0%, hsl(156 7% 10%) 100%);
+    --gradient-futuristic: linear-gradient(180deg, hsl(150 7% 5%) 0%, hsl(156 7% 8%) 100%);
     --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
 
     --glass-bg: rgba(255, 255, 255, 0.02);
@@ -305,17 +311,17 @@ All colors MUST be HSL.
     --dur-slow: 320ms;
 
     /* Surface ladder — elevation by lightness, never by shadow. */
-    --surface-raised: 228 38% 97%;
-    --surface-sunken: 228 36% 95%;
-    --hairline: 252 22% 9%;
+    --surface-raised: 150 10% 96%;
+    --surface-sunken: 150 12% 93%;
+    --hairline: 150 7% 12%;
     --hairline-strength: 0.1;
     --grain-opacity: 0.025;
   }
 
   .dark {
-    --surface-raised: 246 20% 10%;
-    --surface-sunken: 250 23% 5%;
-    --hairline: 250 30% 96%;
+    --surface-raised: 156 7% 9%;
+    --surface-sunken: 156 7% 7%;
+    --hairline: 144 16% 94%;
     --hairline-strength: 0.08;
     --grain-opacity: 0.05;
   }
