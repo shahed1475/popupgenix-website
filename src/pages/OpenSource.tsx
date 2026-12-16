@@ -39,7 +39,7 @@ const categories: Category[] = [
       {
         name: "Studio",
         what: "An automated YouTube story channel pipeline: script, voice, footage, render, review and upload, run by a 24/7 Docker worker.",
-        status: "Source public",
+        status: "Source public, with automated tests",
         repo: "https://github.com/shahed1475/Studio" + UTM + "&utm_campaign=studio",
       },
     ],
@@ -50,14 +50,8 @@ const categories: Category[] = [
       {
         name: "Advance Lead Generation",
         what: "Finds public businesses by industry and city and identifies decision-maker contacts.",
-        status: "Early tool, shared as is",
+        status: "Source public, with automated tests",
         repo: "https://github.com/shahed1475/Advance-lead-generation" + UTM + "&utm_campaign=lead-finder",
-      },
-      {
-        name: "Lead Harvester",
-        what: "A small Python toolkit for harvesting and organising business leads.",
-        status: "Early tool, shared as is",
-        repo: "https://github.com/shahed1475/LEAD_HARVESTER" + UTM + "&utm_campaign=lead-harvester",
       },
     ],
   },
