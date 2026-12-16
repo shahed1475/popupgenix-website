@@ -1,29 +1,51 @@
 # PopupGenix
 
-> PopupGenix is a software and AI company. We build custom software, SaaS platforms, CRM and ERP systems, websites, mobile apps and AI tools for businesses of all sizes.
+> PopupGenix builds AI front desks for clinics and small businesses: chat assistants on a business's website, Facebook and WhatsApp that answer customers in seconds, collect booking requests, flag urgent messages and send every enquiry to the business. Founded in 2024 by Abdullah Al Fahad Sarkar (Fahad), an AI and full-stack engineer.
 
 Website: https://popupgenix.com
 Email: hello@popupgenix.com
 Phone and WhatsApp (Bangladesh): +880 1838 580258
 Address (USA): 1209 Mountain Road PL NE, Ste R, Albuquerque, NM 87110, USA
 Address (Bangladesh): Rajshahi, Bangladesh
-Business hours: Monday to Friday, 9:00 AM to 6:00 PM MST. Weekends by appointment.
+Serves: clinics in the UK and Europe, and small businesses in the US outside healthcare.
 
-## Services
-- [AI & Machine Learning](https://popupgenix.com/services/ai-machine-learning): language AI, computer vision, predictions, AI security.
-- [Custom Software Development](https://popupgenix.com/services/custom-software): ERP, CRM, SaaS platforms and automation.
-- [Web Development](https://popupgenix.com/services/web-development): websites, web apps and online stores.
-- [Mobile Apps](https://popupgenix.com/services/mobile-apps): iPhone and Android apps.
-- [CRM & SaaS Tools](https://popupgenix.com/services/crm-saas): sales automation and analytics dashboards.
-- [Cloud & DevOps](https://popupgenix.com/services/cloud-devops): cloud migration, CI/CD and reliable infrastructure.
+## The AI front desk
+- Answers common questions 24/7 from information the business approves.
+- Collects name, contact details, preferred time and a short reason; flags urgent messages for a call back.
+- Tells every visitor it is an AI assistant in its first message (EU AI Act, Article 50).
+- Sends every enquiry to the business's inbox, Google Sheet or CRM.
+- Works on websites, Facebook and WhatsApp. Built with n8n and large language models.
 
-## More
+## How it works
+1. A free 15-minute call to learn about the business.
+2. A free working demo built from the business's own website within 3 days. No card, no contract.
+3. The business approves every answer; the assistant goes live, usually within 5 days.
+4. A short weekly report of the enquiries it caught.
+
+## Pricing and terms
+- Starter plan from $500 per month; scope agreed in writing. Projects and enterprise by custom quote: https://popupgenix.com/pricing
+- Month to month; cancel any time with 30 days' notice; the client keeps their data.
+
+## Data and compliance
+- Collects only what the business needs to call back. No medical history, card details or ID numbers in chat.
+- UK and EU clients get a data processing agreement (GDPR Article 28).
+- US projects that handle patient health information are not offered yet (they need a HIPAA business associate agreement).
+- Privacy policy: https://popupgenix.com/privacy
+
+## Founder
+- Abdullah Al Fahad Sarkar (Fahad): B.Eng. in Computer Science and Technology, Binjiang College of Nanjing University of Information Science and Technology (2024). Builds multi-agent AI systems and business automation with TypeScript, Python, n8n and the Claude API. Based in Rajshahi, Bangladesh. https://popupgenix.com/#about
+- Code: https://github.com/shahed1475
+
+## Guides on the blog
+- [What an AI chatbot for your website can do](https://popupgenix.com/blog/ai-chatbot-for-your-website-what-it-can-do/)
+- [Answer engine optimization and AI search](https://popupgenix.com/blog/answer-engine-optimization-ai-search/)
+- [EU AI Act checklist for small businesses](https://popupgenix.com/blog/eu-ai-act-small-business-checklist/)
+- [GDPR basics for website and app owners](https://popupgenix.com/blog/gdpr-basics-for-website-and-app-owners/)
+- [Website conversion basics: turn visitors into leads](https://popupgenix.com/blog/website-conversion-basics-turn-visitors-into-leads/)
+- [Workflow automation vs AI agents](https://popupgenix.com/blog/workflow-automation-vs-ai-agents/)
+- [All posts](https://popupgenix.com/blog/)
+
+## Other work
+- [Custom software and AI projects](https://popupgenix.com/services/custom-software)
+- [Open source products](https://popupgenix.com/open-source): FluxPOS, Inno AI, AutoLead Manager, public on GitHub.
 - [Contact](https://popupgenix.com/contact)
-- [Pricing](https://popupgenix.com/pricing): Starter at $500 per month, project and enterprise by custom quote.
-- [Open Source](https://popupgenix.com/open-source): our product work, public on GitHub, with live demos.
-- [FluxPOS](https://popupgenix.com/products/fluxpos): multi-tenant point of sale for food businesses.
-- [Inno AI](https://popupgenix.com/products/inno-ai): EU and US ingredient compliance checks, live now.
-- [AutoLead Manager](https://popupgenix.com/products/autolead-manager): lead research and outreach, live now.
-- [Blog](https://popupgenix.com/blog)
-- [Refund Policy](https://popupgenix.com/refund-policy): refunds within 30 days of purchase.
-- [Privacy Policy](https://popupgenix.com/privacy)
