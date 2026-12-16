@@ -86,6 +86,9 @@ for (const [route, p] of Object.entries(pages)) {
   if (p.kind !== "legal" || true) urls.push({ loc: SITE + (route === "/" ? "/" : route + "/"), pri: route === "/" ? "1.0" : p.kind === "service" || route === "/contact" ? "0.8" : "0.5" });
 }
 
+// Static live demo page (public/demo/index.html).
+urls.push({ loc: SITE + "/demo/", pri: "0.8" });
+
 // Blog posts from WordPress (optional: skipped if the site cannot be reached).
 try {
   const WP = process.env.WP_SITE || "shahedalfahad19-xvmtl.wordpress.com";
