@@ -16,7 +16,7 @@ const items = [
   {
     icon: FileSignature,
     title: "It's covered in writing",
-    body: "UK and EU clients get a data processing agreement. US healthcare projects are scoped around HIPAA before anything goes live.",
+    body: "UK and EU clients get a data processing agreement. We don't yet take on US projects that handle patient health information.",
   },
   {
     icon: LogOut,

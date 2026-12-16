@@ -56,7 +56,7 @@ const About = () => {
             </p>
             <p>
               PopupGenix exists for one job: making sure small businesses answer every customer, even after hours. I work
-              with clinics and small businesses in the US, the UK and Europe, and I lead every project myself.
+              with clinics in the UK and Europe and small businesses in the US, and I lead every project myself.
             </p>
             <p>
               The products I've built for PopupGenix are public on GitHub, so you can read the code before you talk to me.
