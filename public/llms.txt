@@ -24,7 +24,7 @@ Serves: clinics in the UK and Europe, and small businesses in the US outside hea
 
 ## Live demo
 
-- [Live demo: AI front desk for a fictional dental clinic](https://popupgenix.com/demo/): chat with the assistant after hours and watch requests reach the clinic's inbox.
+- [Live demo: AI front desk for a fictional dental clinic](https://popupgenix-front-desk.pages.dev/): a working assistant that answers from the clinic's facts, takes appointment requests and emails them to the clinic's team.
 
 ## Pricing and terms
 - Starter plan from $500 per month; scope agreed in writing. Projects and enterprise by custom quote: https://popupgenix.com/pricing
