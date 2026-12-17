@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
 import { ArrowRight, Clock, Inbox, MessageCircle, Wrench } from "lucide-react";
+import { BOOKING_URL } from "@/lib/booking";
 
 const benefits = [
   {
@@ -88,12 +89,12 @@ const LeadAssistant = () => {
             ))}
           </ol>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/contact" className="w-full sm:w-auto">
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
               <Button variant="hero" size="xl" className="group w-full sm:w-auto">
                 Book a Free 15-Minute Call
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-            </Link>
+            </a>
             <Link to="/pricing" className="w-full sm:w-auto">
               <Button variant="outline" size="xl" className="w-full sm:w-auto">
                 See Pricing

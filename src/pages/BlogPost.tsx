@@ -1,3 +1,4 @@
+import { BOOKING_URL } from "@/lib/booking";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Link2 } from "lucide-react";
@@ -210,13 +211,15 @@ const BlogPost = () => {
                 and send every enquiry straight to you.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to="/contact"
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center gap-2 rounded-full bg-pop px-6 font-semibold text-pop-foreground hover:bg-pop/90"
                 >
                   Book a free call
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </a>
                 <Link
                   to="/blog"
                   className="inline-flex min-h-12 items-center rounded-full border border-border px-6 font-semibold hover:border-foreground/40"
