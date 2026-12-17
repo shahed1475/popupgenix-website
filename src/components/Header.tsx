@@ -24,6 +24,7 @@ const navigationAfter = [{ name: "Contact", href: "/contact" }];
 const navigationEnd = [
   { name: "Blog", href: "/blog" },
   { name: "Live demo", href: "/demo/" },
+  { name: "Voice demo", href: "/demo/voice/" },
 ];
 
 const serviceItems = [

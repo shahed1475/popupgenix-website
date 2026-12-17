@@ -86,6 +86,12 @@ const About = () => {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </a>
+          <a href="/demo/voice/">
+            <Button variant="outline" size="lg" className="group">
+              Hear it answer a call
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </a>
           <Link to="/contact">
             <Button variant="outline" size="lg" className="group">
               Talk to Fahad
