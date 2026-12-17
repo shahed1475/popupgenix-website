@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap } from "lucide-react";
-import { Link } from "react-router-dom";
 import { HeroVisual } from "@/components/HeroVisual";
 import { RobotScene } from "@/components/RobotScene";
 import { useEffect, useRef, useState } from "react";
 import { scrollToSection } from "@/components/ScrollToHash";
 import { canRunHeavyVisuals } from "@/lib/capability";
+import { BOOKING_URL } from "@/lib/booking";
 
 const stats = [
   { number: "2024", label: "Founded" },
@@ -161,12 +161,12 @@ const Hero = () => {
             <div
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
             >
-              <Link to="/contact" className="w-full sm:w-auto">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button variant="hero" size="xl" className="group w-full sm:w-auto">
                   Book a Free 15-Minute Call
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </Link>
+              </a>
               <a href="#lead-assistant" onClick={(e) => { e.preventDefault(); history.replaceState(null, "", "#lead-assistant"); scrollToSection("lead-assistant"); }} className="w-full sm:w-auto">
                 <Button variant="outline" size="xl" className="group w-full sm:w-auto">
                   <Zap className="w-5 h-5" />

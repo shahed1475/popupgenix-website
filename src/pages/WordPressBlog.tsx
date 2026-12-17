@@ -1,3 +1,4 @@
+import { BOOKING_URL } from "@/lib/booking";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Search } from "lucide-react";
@@ -324,13 +325,15 @@ const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
                 Book a free 15-minute call and we will show you a working demo built on your own business.
               </p>
             </div>
-            <Link
-              to="/contact"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-pop px-6 font-semibold text-pop-foreground transition-colors hover:bg-pop/90"
             >
               Book a free call
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </section>
       </main>
