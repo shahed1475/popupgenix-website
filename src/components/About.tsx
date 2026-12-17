@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Github, MapPin } from "lucide-react";
 
 // Founder-led About. Only facts Fahad can stand behind: no client counts,
-// no team size, no awards. The photo slot shows initials until a real photo
-// is added at /public/founder.jpg (swap the <div> for an <img> then).
+// no team size, no awards. Photo: Fahad's own, cropped and resized only
+// (public/founder.webp and founder.jpg), no retouching.
 const promises = [
   { title: "You talk to the builder", body: "The person on your call is the person responsible for building and looking after your assistant." },
   { title: "Demo before money", body: "You test a free working version built from your own website. No card, no contract." },
@@ -25,12 +25,18 @@ const About = () => {
 
         <div className="grid lg:grid-cols-[18rem_1fr] gap-10 items-start rounded-3xl border border-border bg-card p-8 md:p-12">
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div
-              className="flex h-40 w-40 items-center justify-center rounded-3xl bg-primary/10 text-5xl font-black tracking-tight text-primary"
-              aria-hidden="true"
-            >
-              AF
-            </div>
+            <picture>
+              <source srcSet="/founder.webp" type="image/webp" />
+              <img
+                src="/founder.jpg"
+                alt="Abdullah Al Fahad Sarkar, founder of PopupGenix"
+                width={576}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="w-56 lg:w-full aspect-[4/5] rounded-3xl object-cover border border-border"
+              />
+            </picture>
             <div className="mt-5 text-xl font-bold text-foreground">Abdullah Al Fahad Sarkar</div>
             <div className="text-sm text-muted-foreground">Founder · AI and full-stack engineer</div>
             <div className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
