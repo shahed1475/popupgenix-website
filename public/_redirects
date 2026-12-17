@@ -16,3 +16,9 @@
 # 302 so the address can move later without browsers caching the old target.
 /demo             https://popupgenix-front-desk.pages.dev/   302
 /demo/            https://popupgenix-front-desk.pages.dev/   302
+
+# Voice call demo: talk to the AI receptionist in the browser.
+/demo/voice       https://popupgenix-front-desk.pages.dev/call   302
+/demo/voice/      https://popupgenix-front-desk.pages.dev/call   302
+/voice-demo       https://popupgenix-front-desk.pages.dev/call   302
+/voice-demo/      https://popupgenix-front-desk.pages.dev/call   302
