@@ -63,3 +63,85 @@
 .article-content th, .article-content td { border: 1px solid hsl(var(--border)); padding: 0.6em 0.8em; text-align: left; }
 .article-content th { background: hsl(var(--secondary)); font-weight: 600; }
 .article-content hr { border: 0; border-top: 1px solid hsl(var(--border)); margin: 2.5em 0; }
+
+/* Key takeaways box (replaces the old green takeaway pictures). Always Ink, like the covers. */
+.article-content .pgx-takeaways {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  padding: 1.75rem 1.75rem 1.5rem;
+  border-radius: 1.25rem;
+  border: 1px solid hsl(var(--border));
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(43, 78, 255, 0.45) 0%, rgba(43, 78, 255, 0) 70%),
+    #14121C;
+  color: #F3F4FB;
+}
+.article-content .pgx-takeaways::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #2B4EFF;
+}
+.article-content .pgx-takeaways > * + * { margin-top: 0; }
+.article-content .pgx-takeaways-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8FA2FF;
+}
+.article-content .pgx-takeaways-title {
+  margin-top: 0.25rem !important;
+  font-family: "Sora", "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+.article-content .pgx-takeaways ol {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1.1rem !important;
+}
+.article-content .pgx-takeaways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-left: 0;
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #F3F4FB;
+}
+.article-content .pgx-takeaways-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.05rem;
+  border-radius: 9999px;
+  background: #2B4EFF;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.article-content .pgx-takeaways li:first-child .pgx-takeaways-num { background: #FF5A3C; color: #14121C; }
+.article-content .pgx-takeaways-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem !important;
+  font-family: "Sora", "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.article-content .pgx-takeaways-brand svg { width: 1.4rem; height: 1.4rem; }

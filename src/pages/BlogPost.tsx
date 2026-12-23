@@ -16,10 +16,30 @@ import {
   readingMinutes,
   stripHtml,
 } from "@/lib/blog";
+import TAKEAWAYS from "@/lib/blogTakeaways.json";
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const BUBBLE_SVG =
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H15l-7 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#2B4EFF"/><rect x="9" y="14" width="16" height="3" rx="1.5" fill="#fff"/><rect x="9" y="20" width="10" height="3" rx="1.5" fill="#fff"/><circle cx="33" cy="7" r="5.5" fill="#FF5A3C"/></svg>';
+
+// The "Key takeaways" pictures inside older posts were drawn with the old green
+// logo. For posts we know, swap the picture for the same three points as real
+// text in the brand style (readable, searchable and always on brand).
+function takeawaysBox(points: string[]): string {
+  const items = points.map((point, i) => `<li><span class="pgx-takeaways-num">${i + 1}</span><span>${escapeHtml(point)}</span></li>`).join("");
+  return `<aside class="pgx-takeaways" aria-label="Key takeaways"><p class="pgx-takeaways-kicker">Key takeaways</p><p class="pgx-takeaways-title">What to remember</p><ol>${items}</ol><p class="pgx-takeaways-brand">${BUBBLE_SVG}<span>popupgenix</span></p></aside>`;
+}
 
 // Tidy WordPress block markup so the article styles apply cleanly.
-function cleanContent(html: string): string {
-  return html
+function cleanContent(html: string, slug?: string): string {
+  const points = slug ? (TAKEAWAYS as Record<string, string[]>)[slug] : undefined;
+  let out = html;
+  if (points?.length) {
+    out = out.replace(/<figure[^>]*>\s*<img[^>]*-takeaways\.png[^>]*>\s*(?:<figcaption[\s\S]*?<\/figcaption>\s*)?<\/figure>/i, () => takeawaysBox(points));
+  }
+  return out
     .replace(/class="wp-block-heading"/g, "")
     .replace(/class="wp-block-list"/g, "")
     .replace(/&nbsp;/g, " ");
@@ -199,7 +219,7 @@ const BlogPost = () => {
 
           <div
             className="article-content mx-auto max-w-3xl px-5 py-12"
-            dangerouslySetInnerHTML={{ __html: cleanContent(post.content?.rendered || post.excerpt.rendered) }}
+            dangerouslySetInnerHTML={{ __html: cleanContent(post.content?.rendered || post.excerpt.rendered, post.slug) }}
           />
 
           <aside className="mx-auto max-w-3xl px-5 pb-16">
