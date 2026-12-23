@@ -142,6 +142,41 @@ All colors MUST be HSL.
   }
 }
 
+/* Blog pages: brand palette (Ink and Cloud) instead of the site's green-tinted
+   greys. useBlogTheme() puts .blog-brand on <html> only while a blog page is open,
+   so the home page and its 3D robot background are not affected. */
+@layer base {
+  html.blog-brand {
+    --background: 228 50% 96%;
+    --foreground: 252 22% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 252 22% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 252 22% 9%;
+    --secondary: 228 42% 92%;
+    --secondary-foreground: 252 22% 9%;
+    --muted: 228 42% 92%;
+    --muted-foreground: 246 9% 40%;
+    --border: 229 28% 87%;
+    --input: 229 28% 87%;
+  }
+  html.dark.blog-brand {
+    --background: 252 22% 9%;
+    --foreground: 232 40% 97%;
+    --card: 251 18% 12%;
+    --card-foreground: 232 40% 97%;
+    --popover: 251 18% 12%;
+    --popover-foreground: 232 40% 97%;
+    --secondary: 250 16% 16%;
+    --secondary-foreground: 232 40% 97%;
+    --muted: 250 16% 16%;
+    --muted-foreground: 240 11% 70%;
+    --border: 250 14% 20%;
+    --input: 250 14% 20%;
+    --accent-foreground: 252 22% 9%;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

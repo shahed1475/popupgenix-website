@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Link2 } from "lucide-react";
 
+import BlogCover from "@/components/BlogCover";
 import Footer from "@/components/Footer";
+import { useBlogTheme } from "@/hooks/useBlogTheme";
 import "@/components/BlogContent.css";
 import {
   WP_API,
@@ -11,9 +13,7 @@ import {
   embeddedPosts,
   formatDate,
   postCategory,
-  postImage,
   readingMinutes,
-  sizedImage,
   stripHtml,
 } from "@/lib/blog";
 
@@ -37,7 +37,10 @@ function setMeta(attr: { name?: string; property?: string }, content: string) {
   el.setAttribute("content", content);
 }
 
+const BLOG_SHARE_IMAGE = "https://popupgenix.com/og-blog.png";
+
 const BlogPost = () => {
+  useBlogTheme();
   const { slug } = useParams<{ slug: string }>();
   // Use the copy of this post that the build wrote into the page, if any.
   const [post, setPost] = useState<WPPost | null>(() => embeddedPosts("pgx-wp-post").find((p) => p.slug === slug) ?? null);
@@ -76,11 +79,9 @@ const BlogPost = () => {
         setMeta({ property: "og:title" }, title);
         setMeta({ property: "og:description" }, excerpt);
         setMeta({ property: "og:type" }, "article");
-        const { url } = postImage(p);
-        if (url) {
-          setMeta({ property: "og:image" }, url);
-          setMeta({ name: "twitter:image" }, url);
-        }
+        // Old WordPress featured images still carry the old logo, so shares use the brand image.
+        setMeta({ property: "og:image" }, BLOG_SHARE_IMAGE);
+        setMeta({ name: "twitter:image" }, BLOG_SHARE_IMAGE);
         setError(null);
       })
       .catch((e: unknown) => {
@@ -144,7 +145,6 @@ const BlogPost = () => {
     );
   }
 
-  const { url: imageUrl, alt: imageAlt } = postImage(post);
   const category = postCategory(post);
   const minutes = readingMinutes(post);
 
@@ -188,15 +188,14 @@ const BlogPost = () => {
             </div>
           </header>
 
-          {imageUrl && (
-            <div className="mx-auto mt-10 max-w-5xl px-5">
-              <img
-                src={sizedImage(imageUrl, 1400)}
-                alt={imageAlt}
-                className="aspect-[16/9] w-full rounded-3xl border border-border object-cover"
-              />
-            </div>
-          )}
+          <div className="mx-auto mt-10 max-w-5xl px-5">
+            <BlogCover
+              slug={post.slug}
+              category={category}
+              size="lg"
+              className="aspect-[16/9] w-full rounded-3xl border border-border md:aspect-[21/8]"
+            />
+          </div>
 
           <div
             className="article-content mx-auto max-w-3xl px-5 py-12"

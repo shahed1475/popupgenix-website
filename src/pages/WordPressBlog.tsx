@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Search } from "lucide-react";
 
+import BlogCover from "@/components/BlogCover";
 import Footer from "@/components/Footer";
+import { useBlogTheme } from "@/hooks/useBlogTheme";
 import {
   WP_API,
   WP_SITE,
@@ -11,9 +13,7 @@ import {
   embeddedPosts,
   formatDate,
   postCategory,
-  postImage,
   readingMinutes,
-  sizedImage,
   stripHtml,
 } from "@/lib/blog";
 
@@ -62,34 +62,14 @@ function PostMeta({ post }: { post: WPPost }) {
   );
 }
 
-function Cover({ post, width, className }: { post: WPPost; width: number; className: string }) {
-  const { url, alt } = postImage(post);
-  if (!url) {
-    return (
-      <div className={`${className} grid place-items-center bg-secondary`} aria-hidden="true">
-        <svg viewBox="0 0 40 40" className="h-14 w-14 opacity-80">
-          <path d="M8 6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H15l-7 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#2B4EFF" />
-          <circle cx="33" cy="7" r="5.5" fill="#FF5A3C" />
-        </svg>
-      </div>
-    );
-  }
-  return (
-    <div className={`${className} overflow-hidden bg-secondary`}>
-      <img
-        src={sizedImage(url, width)}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-      />
-    </div>
-  );
+function Cover({ post, className, size = "md" }: { post: WPPost; className: string; size?: "lg" | "md" }) {
+  return <BlogCover slug={post.slug} category={postCategory(post)} size={size} className={className} />;
 }
 
 const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
   const wordpressUrl = adminLogin ? `https://${WP_SITE}/wp-login.php` : `https://${WP_SITE}/`;
 
+  useBlogTheme();
   const [posts, setPosts] = useState<WPPost[]>(() => readCachedPosts());
   const [loading, setLoading] = useState(() => readCachedPosts().length === 0);
   const [error, setError] = useState<string | null>(null);
@@ -256,7 +236,7 @@ const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
               to={`/blog/${featured.slug}`}
               className="group mb-14 grid overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-foreground/25 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
             >
-              <Cover post={featured} width={1100} className="aspect-[16/9] md:self-center md:border-r md:border-border" />
+              <Cover post={featured} size="lg" className="aspect-[16/9] md:aspect-auto md:min-h-[320px] md:border-r md:border-border" />
               <div className="flex flex-col justify-center gap-4 p-7 md:p-10">
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary">Latest article</span>
                 <h2
@@ -277,7 +257,7 @@ const WordPressBlog = ({ adminLogin = false }: WordPressBlogProps) => {
             <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
               {rest.map((post) => (
                 <Link key={post.id} to={`/blog/${post.slug}`} className="group flex flex-col">
-                  <Cover post={post} width={720} className="aspect-[16/9] rounded-2xl border border-border" />
+                  <Cover post={post} className="aspect-[16/9] rounded-2xl border border-border" />
                   <div className="mt-5 flex flex-1 flex-col gap-3">
                     <PostMeta post={post} />
                     <h2
