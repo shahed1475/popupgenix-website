@@ -25,6 +25,10 @@ Serves: clinics in the UK and Europe, and small businesses in the US outside hea
 ## Live demo
 
 - [Live demo: AI front desk for a fictional dental clinic](https://popupgenix-front-desk.pages.dev/): a working assistant that answers from the clinic's facts, takes appointment requests and emails them to the clinic's team.
+- [Live demo: AI front desk for a fictional plumbing and heating firm](https://popupgenix.com/demo/trades): answers prices and areas, gives the gas safety line, and sends job requests to the owner.
+- [Live demo: AI front desk for a fictional letting agent](https://popupgenix.com/demo/property): viewing, valuation and repair requests out of hours.
+- [Live demo: AI front desk for a fictional independent garage](https://popupgenix.com/demo/garage): MOT and service booking requests with the car registration.
+- [Live demo: AI front desk for a fictional guesthouse](https://popupgenix.com/demo/guesthouse): answers guests in their own language and passes booking enquiries to the owners.
 
 ## Pricing and terms
 - Starter plan from $500 per month; scope agreed in writing. Projects and enterprise by custom quote: https://popupgenix.com/pricing

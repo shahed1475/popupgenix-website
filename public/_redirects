@@ -17,6 +17,17 @@
 /demo             https://popupgenix-front-desk.pages.dev/   302
 /demo/            https://popupgenix-front-desk.pages.dev/   302
 
+# Niche demos: the same live front desk set up for other business types.
+# 302 so each can move to its own project later without browsers caching the old target.
+/demo/trades        https://demo-trades.popupgenix-front-desk.pages.dev/       302
+/demo/trades/       https://demo-trades.popupgenix-front-desk.pages.dev/       302
+/demo/property      https://demo-property.popupgenix-front-desk.pages.dev/     302
+/demo/property/     https://demo-property.popupgenix-front-desk.pages.dev/     302
+/demo/garage        https://demo-garages.popupgenix-front-desk.pages.dev/      302
+/demo/garage/       https://demo-garages.popupgenix-front-desk.pages.dev/      302
+/demo/guesthouse    https://demo-guesthouse.popupgenix-front-desk.pages.dev/   302
+/demo/guesthouse/   https://demo-guesthouse.popupgenix-front-desk.pages.dev/   302
+
 # Voice call demo: talk to the AI receptionist in the browser.
 /demo/voice       https://popupgenix-front-desk.pages.dev/call   302
 /demo/voice/      https://popupgenix-front-desk.pages.dev/call   302
