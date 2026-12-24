@@ -27,6 +27,12 @@
 /demo/garage/       https://demo-garages.popupgenix-front-desk.pages.dev/      302
 /demo/guesthouse    https://demo-guesthouse.popupgenix-front-desk.pages.dev/   302
 /demo/guesthouse/   https://demo-guesthouse.popupgenix-front-desk.pages.dev/   302
+/demo/removals      https://demo-removals.popupgenix-front-desk.pages.dev/     302
+/demo/removals/     https://demo-removals.popupgenix-front-desk.pages.dev/     302
+/demo/pest-control  https://demo-pest.popupgenix-front-desk.pages.dev/         302
+/demo/pest-control/ https://demo-pest.popupgenix-front-desk.pages.dev/         302
+/demo/storage       https://demo-storage.popupgenix-front-desk.pages.dev/      302
+/demo/storage/      https://demo-storage.popupgenix-front-desk.pages.dev/      302
 
 # Voice call demo: talk to the AI receptionist in the browser.
 /demo/voice       https://popupgenix-front-desk.pages.dev/call   302

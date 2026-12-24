@@ -29,6 +29,9 @@ Serves: clinics in the UK and Europe, and small businesses in the US outside hea
 - [Live demo: AI front desk for a fictional letting agent](https://popupgenix.com/demo/property): viewing, valuation and repair requests out of hours.
 - [Live demo: AI front desk for a fictional independent garage](https://popupgenix.com/demo/garage): MOT and service booking requests with the car registration.
 - [Live demo: AI front desk for a fictional guesthouse](https://popupgenix.com/demo/guesthouse): answers guests in their own language and passes booking enquiries to the owners.
+- [Live demo: AI front desk for a fictional removal firm](https://popupgenix.com/demo/removals): survey and quote requests with the moving date, areas and size of home.
+- [Live demo: AI front desk for a fictional pest control firm](https://popupgenix.com/demo/pest-control): job requests with the pest and postcode, safe advice only.
+- [Live demo: AI front desk for a fictional self-storage site](https://popupgenix.com/demo/storage): unit size help and enquiries with the move-in date.
 
 ## Pricing and terms
 - Starter plan from $500 per month; scope agreed in writing. Projects and enterprise by custom quote: https://popupgenix.com/pricing
