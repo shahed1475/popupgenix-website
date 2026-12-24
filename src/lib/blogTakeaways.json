@@ -1,0 +1,157 @@
+{
+  "working-with-a-software-team-in-another-time-zone": [
+    "Agree overlap hours and one weekly call",
+    "Write decisions down in a shared place",
+    "Start with a small project to build trust"
+  ],
+  "what-is-an-ai-agent-business-guide": [
+    "An AI agent takes actions, a chatbot only answers",
+    "Start with one repeat task, not the whole business",
+    "Keep a person in charge of money and customer promises"
+  ],
+  "website-maintenance-checklist-monthly": [
+    "Updates, backups and uptime checks every month",
+    "Review speed and broken links",
+    "Refresh content that is out of date"
+  ],
+  "website-accessibility-wcag-for-business": [
+    "Accessibility helps everyone, including people with disabilities",
+    "Start with contrast, keyboard use, alt text and clear forms",
+    "Laws and standards vary, so check your market"
+  ],
+  "api-integration-connect-your-business-tools": [
+    "APIs let systems share data without retyping",
+    "Decide which system is the source of truth",
+    "Plan for errors, limits and changes"
+  ],
+  "plan-a-saas-product-from-idea-to-first-users": [
+    "Validate the problem before building",
+    "Launch a narrow first version for one type of customer",
+    "Learn from early users, then expand"
+  ],
+  "choosing-a-tech-stack-react-wordpress-no-code": [
+    "WordPress suits content sites and blogs",
+    "React suits interactive apps and custom experiences",
+    "No-code suits quick tests and simple tools"
+  ],
+  "using-ai-safely-at-work-simple-policy": [
+    "Never paste secrets or private customer data into tools you have not approved",
+    "Check AI output before using it",
+    "A short, clear policy beats a long one"
+  ],
+  "data-backup-and-disaster-recovery-for-small-teams": [
+    "Follow the 3-2-1 idea: 3 copies, 2 types, 1 offsite",
+    "Test restores regularly",
+    "Write a one page recovery plan"
+  ],
+  "signs-you-have-outgrown-spreadsheets-erp": [
+    "Spreadsheets break when many people edit and data repeats",
+    "An ERP connects core processes in one system",
+    "Start with the biggest pain, not every module"
+  ],
+  "website-conversion-basics-turn-visitors-into-leads": [
+    "Say what you do in the first screen",
+    "Give one clear next step per page",
+    "Remove friction: speed, long forms, confusion"
+  ],
+  "freelancer-agency-or-in-house-developer": [
+    "Freelancers suit small, clear tasks",
+    "Agencies suit projects needing several skills",
+    "In-house suits long term, core products"
+  ],
+  "cloud-hosting-explained-for-business-owners": [
+    "Match hosting to your traffic and skills",
+    "Use a CDN to speed up global visitors",
+    "Plan for backups, monitoring and cost alerts"
+  ],
+  "local-seo-for-service-businesses-usa": [
+    "Complete your Google Business Profile first",
+    "Ask real customers for honest reviews",
+    "Keep name, address and phone identical everywhere"
+  ],
+  "workflow-automation-vs-ai-agents": [
+    "Use rules for predictable steps, agents for messy input",
+    "Combine both for the best results",
+    "Always add checks and a way for people to step in"
+  ],
+  "how-long-does-it-take-to-build-a-web-app": [
+    "Scope and decision speed decide the timeline",
+    "Plan in phases and launch the core first",
+    "Late feedback and changing scope cause most delays"
+  ],
+  "website-security-checklist-for-small-businesses": [
+    "Most attacks use old software and weak passwords",
+    "Backups you have tested are your safety net",
+    "Limit who can access what"
+  ],
+  "what-is-an-mvp-launch-your-idea-with-less-risk": [
+    "An MVP tests one clear idea with real users",
+    "Cut features until only the core promise remains",
+    "Plan what you will learn, then decide what to build next"
+  ],
+  "how-to-write-a-software-project-brief": [
+    "State the problem before the solution",
+    "List must haves separately from nice to haves",
+    "Share budget range, deadline and who decides"
+  ],
+  "what-is-a-crm-does-your-business-need-one": [
+    "A CRM is a shared memory of your customers",
+    "Start when spreadsheets and inboxes get messy",
+    "Keep fields few and make sure the team uses it"
+  ],
+  "mobile-app-or-mobile-friendly-website": [
+    "A mobile friendly site reaches everyone fastest",
+    "Apps suit frequent use and device features",
+    "A progressive web app can be a middle step"
+  ],
+  "answer-engine-optimization-ai-search": [
+    "Answer questions directly near the top of the page",
+    "Use clear headings, short facts and structured data",
+    "Be consistent about who you are across the web"
+  ],
+  "seo-basics-for-small-business-2026": [
+    "Match what people search for with a clear page",
+    "Fast, mobile friendly, secure sites do better",
+    "SEO takes months, so stay consistent"
+  ],
+  "eu-ai-act-small-business-checklist": [
+    "Know what AI you use and where",
+    "Tell users when they talk to AI",
+    "Rules and dates change, so confirm the latest details"
+  ],
+  "gdpr-basics-for-website-and-app-owners": [
+    "GDPR can apply even if your business is outside Europe",
+    "Collect only the data you need and say why",
+    "Get proper legal advice for your own case"
+  ],
+  "ai-chatbot-for-your-website-what-it-can-do": [
+    "A good chatbot answers common questions and captures leads",
+    "Feed it your real content and set clear limits",
+    "Tell visitors they are talking to AI"
+  ],
+  "how-to-choose-a-software-development-partner": [
+    "Judge the process and communication, not only the portfolio",
+    "Ask who owns the code and what support follows launch",
+    "Start with a small paid phase to test the fit"
+  ],
+  "business-tasks-to-automate-with-ai": [
+    "Pick tasks that repeat often and follow a pattern",
+    "Let AI draft, let a person approve",
+    "Measure time saved before you expand"
+  ],
+  "core-web-vitals-2026-simple-guide": [
+    "Aim for LCP under 2.5s, INP under 200ms, CLS under 0.1",
+    "Images and scripts cause most slow pages",
+    "Check real user data, not only lab tests"
+  ],
+  "how-much-does-a-business-website-cost": [
+    "Scope and features drive price more than page count",
+    "Ask what is included after launch",
+    "A clear brief gives you a fair, comparable quote"
+  ],
+  "custom-software-vs-off-the-shelf-saas": [
+    "SaaS is faster to start, custom fits your process better",
+    "Compare total cost over three to five years, not month one",
+    "Often the best answer is a mix of both"
+  ]
+}

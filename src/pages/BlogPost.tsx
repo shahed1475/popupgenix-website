@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Link2 } from "lucide-react";
 
+import BlogCover from "@/components/BlogCover";
 import Footer from "@/components/Footer";
+import { useBlogTheme } from "@/hooks/useBlogTheme";
 import "@/components/BlogContent.css";
 import {
   WP_API,
@@ -11,15 +13,33 @@ import {
   embeddedPosts,
   formatDate,
   postCategory,
-  postImage,
   readingMinutes,
-  sizedImage,
   stripHtml,
 } from "@/lib/blog";
+import TAKEAWAYS from "@/lib/blogTakeaways.json";
+
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const BUBBLE_SVG =
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H15l-7 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#2B4EFF"/><rect x="9" y="14" width="16" height="3" rx="1.5" fill="#fff"/><rect x="9" y="20" width="10" height="3" rx="1.5" fill="#fff"/><circle cx="33" cy="7" r="5.5" fill="#FF5A3C"/></svg>';
+
+// The "Key takeaways" pictures inside older posts were drawn with the old green
+// logo. For posts we know, swap the picture for the same three points as real
+// text in the brand style (readable, searchable and always on brand).
+function takeawaysBox(points: string[]): string {
+  const items = points.map((point, i) => `<li><span class="pgx-takeaways-num">${i + 1}</span><span>${escapeHtml(point)}</span></li>`).join("");
+  return `<aside class="pgx-takeaways" aria-label="Key takeaways"><p class="pgx-takeaways-kicker">Key takeaways</p><p class="pgx-takeaways-title">What to remember</p><ol>${items}</ol><p class="pgx-takeaways-brand">${BUBBLE_SVG}<span>popupgenix</span></p></aside>`;
+}
 
 // Tidy WordPress block markup so the article styles apply cleanly.
-function cleanContent(html: string): string {
-  return html
+function cleanContent(html: string, slug?: string): string {
+  const points = slug ? (TAKEAWAYS as Record<string, string[]>)[slug] : undefined;
+  let out = html;
+  if (points?.length) {
+    out = out.replace(/<figure[^>]*>\s*<img[^>]*-takeaways\.png[^>]*>\s*(?:<figcaption[\s\S]*?<\/figcaption>\s*)?<\/figure>/i, () => takeawaysBox(points));
+  }
+  return out
     .replace(/class="wp-block-heading"/g, "")
     .replace(/class="wp-block-list"/g, "")
     .replace(/&nbsp;/g, " ");
@@ -37,7 +57,10 @@ function setMeta(attr: { name?: string; property?: string }, content: string) {
   el.setAttribute("content", content);
 }
 
+const BLOG_SHARE_IMAGE = "https://popupgenix.com/og-blog.png";
+
 const BlogPost = () => {
+  useBlogTheme();
   const { slug } = useParams<{ slug: string }>();
   // Use the copy of this post that the build wrote into the page, if any.
   const [post, setPost] = useState<WPPost | null>(() => embeddedPosts("pgx-wp-post").find((p) => p.slug === slug) ?? null);
@@ -76,11 +99,9 @@ const BlogPost = () => {
         setMeta({ property: "og:title" }, title);
         setMeta({ property: "og:description" }, excerpt);
         setMeta({ property: "og:type" }, "article");
-        const { url } = postImage(p);
-        if (url) {
-          setMeta({ property: "og:image" }, url);
-          setMeta({ name: "twitter:image" }, url);
-        }
+        // Old WordPress featured images still carry the old logo, so shares use the brand image.
+        setMeta({ property: "og:image" }, BLOG_SHARE_IMAGE);
+        setMeta({ name: "twitter:image" }, BLOG_SHARE_IMAGE);
         setError(null);
       })
       .catch((e: unknown) => {
@@ -144,7 +165,6 @@ const BlogPost = () => {
     );
   }
 
-  const { url: imageUrl, alt: imageAlt } = postImage(post);
   const category = postCategory(post);
   const minutes = readingMinutes(post);
 
@@ -188,19 +208,18 @@ const BlogPost = () => {
             </div>
           </header>
 
-          {imageUrl && (
-            <div className="mx-auto mt-10 max-w-5xl px-5">
-              <img
-                src={sizedImage(imageUrl, 1400)}
-                alt={imageAlt}
-                className="aspect-[16/9] w-full rounded-3xl border border-border object-cover"
-              />
-            </div>
-          )}
+          <div className="mx-auto mt-10 max-w-5xl px-5">
+            <BlogCover
+              slug={post.slug}
+              category={category}
+              size="lg"
+              className="aspect-[16/9] w-full rounded-3xl border border-border md:aspect-[21/8]"
+            />
+          </div>
 
           <div
             className="article-content mx-auto max-w-3xl px-5 py-12"
-            dangerouslySetInnerHTML={{ __html: cleanContent(post.content?.rendered || post.excerpt.rendered) }}
+            dangerouslySetInnerHTML={{ __html: cleanContent(post.content?.rendered || post.excerpt.rendered, post.slug) }}
           />
 
           <aside className="mx-auto max-w-3xl px-5 pb-16">
